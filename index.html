@@ -860,7 +860,8 @@
     </main>
 
     <script>
-        // Offers may define offerId and be reused with { offerRef: "offer-id", name?: "Override" } in another section.
+        // Every displayed offer needs a unique, permanent offerId for its shareable link.
+        // Reuse an offer with { offerId: "unique-instance-id", offerRef: "offer-id", name?: "Override" }.
         // Set timelineFullRowHover: false at the JSON root to limit hover to ticks and text.
         // Offer flags hideTimelineAmount and hideTimelineHoverLabel independently hide static amounts and hover labels.
         // Sections are open by default; set "collapsed": true on a section to start it closed.
@@ -868,6 +869,7 @@
         // JSON shape: { emails?, sections: [ { title, sites: [ { name?, url?, note?, offers?[] } ] } ] }
         // Offer collapsibles use a "blocks" array; each block picks a "preset" (label + colors) and may override label/color.
         let emailsMap = {};
+        let legacyScrollTargets = [];
         const sectionAnimations = new WeakMap();
 
         // Named block presets: label and colors defined once, referenced by "preset".
@@ -1115,21 +1117,25 @@
 
         function collectReusableOffers(sections) {
             const offersById = new Map();
+            const displayedOfferIds = new Set();
             (sections || []).forEach(function (section) {
                 (section.sites || []).forEach(function (site) {
                     (site.offers || []).forEach(function (offer) {
-                        if (!offer || typeof offer !== "object" || Array.isArray(offer) ||
-                            Object.prototype.hasOwnProperty.call(offer, "offerRef")) {
+                        if (!offer || typeof offer !== "object" || Array.isArray(offer)) {
+                            throw new Error("Every offer must be an object with a unique offerId.");
+                        }
+                        if (typeof offer.offerId !== "string" ||
+                            !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(offer.offerId)) {
+                            throw new Error("Every offer must have an offerId containing lowercase letters, numbers, and hyphens.");
+                        }
+                        if (displayedOfferIds.has(offer.offerId)) {
+                            throw new Error("Duplicate offerId: " + offer.offerId);
+                        }
+                        displayedOfferIds.add(offer.offerId);
+                        if (Object.prototype.hasOwnProperty.call(offer, "offerRef")) {
                             return;
                         }
-                        if (typeof offer.offerId !== "string" || !offer.offerId.trim()) {
-                            return;
-                        }
-                        const offerId = offer.offerId.trim();
-                        if (offersById.has(offerId)) {
-                            throw new Error("Duplicate offerId: " + offerId);
-                        }
-                        offersById.set(offerId, offer);
+                        offersById.set(offer.offerId, offer);
                     });
                 });
             });
@@ -1224,14 +1230,22 @@
                 const portal = target.closest(".site-portal");
                 return portal && portal.querySelector(".offer") === target ? portal : target;
             });
+            legacyScrollTargets = scrollTargets;
             const nav = createElement("nav", "scroll-timeline");
             nav.classList.toggle("scroll-timeline-full-hover", fullRowHover);
             nav.setAttribute("aria-label", "Offer scroll timeline");
             const ticks = targets.map(function (target, index) {
                 const isSection = target.classList.contains("section");
                 const scrollTarget = scrollTargets[index];
-                if (!scrollTarget.id) {
-                    scrollTarget.id = "offer-position-" + index;
+                if (!isSection) {
+                    if (scrollTarget === target && target.id) {
+                        const anchor = createElement("span");
+                        anchor.id = target.dataset.scrollAnchor;
+                        target.prepend(anchor);
+                        anchor.style.scrollMarginTop = getComputedStyle(target).scrollMarginTop;
+                    } else {
+                        scrollTarget.id = target.dataset.scrollAnchor;
+                    }
                 }
                 const title = isSection
                     ? target.querySelector("h2").textContent
@@ -1239,7 +1253,7 @@
                 const amount = target.dataset.scrollAmount || "";
                 const label = [amount, title].filter(Boolean).join(" ");
                 const link = createElement("a", "scroll-timeline-tick" + (isSection ? " scroll-timeline-section" : ""));
-                link.href = "#" + scrollTarget.id;
+                link.href = "#" + (isSection ? scrollTarget.id : target.dataset.scrollAnchor);
                 link.target = "_self";
                 link.setAttribute("aria-label", label);
                 const text = createElement("span", "scroll-timeline-label");
@@ -1372,12 +1386,16 @@
         }
 
         function openSectionFromHash(hash) {
-            const target = document.getElementById(hash.slice(1));
+            const legacyPosition = /^#offer-position-(\d+)$/.exec(hash);
+            const target = legacyPosition
+                ? legacyScrollTargets[Number(legacyPosition[1])]
+                : document.getElementById(hash.slice(1));
             const section = target && target.closest(".section");
             const disclosure = section && section.querySelector(".section-disclosure");
             if (disclosure) {
                 setSectionExpanded(disclosure, true, false);
             }
+            return target;
         }
 
         function createLinkedSiteTitle(site) {
@@ -1508,8 +1526,9 @@
             return blocks;
         }
 
-        function createOfferItem(offer, glowCard, includeAnchorId) {
+        function createOfferItem(offer, glowCard, includeAnchorId, offerId) {
             const item = createElement("li", "offer");
+            item.dataset.scrollAnchor = "offer-" + offerId;
             item.dataset.scrollTitle = offer.name || "";
             item.dataset.scrollAmount = offer.amount || "";
             item.dataset.hideTimelineAmount = String(offer.hideTimelineAmount === true);
@@ -1524,13 +1543,13 @@
 
             const amount = createElement("span", "amount", offer.amount || "");
             const name = createElement("span", "name", offer.name || "");
-            const offerId = slugify(offer.name);
+            const analyticsId = slugify(offer.name);
             const offerUrl = offer.url || (Array.isArray(offer.links) && offer.links.length === 1 ? offer.links[0].url : "");
 
             if (offerUrl) {
                 const link = createElement("a", "offer-link");
                 link.href = offerUrl;
-                link.dataset.gc = offerId;
+                link.dataset.gc = analyticsId;
                 link.appendChild(amount);
                 link.appendChild(name);
                 topLine.appendChild(link);
@@ -1643,7 +1662,7 @@
                 offer.links.forEach(function (platformLink) {
                     const link = createElement("a", "chip", platformLink.label);
                     link.href = platformLink.url;
-                    link.dataset.gc = offerId + "-" + slugify(platformLink.label);
+                    link.dataset.gc = analyticsId + "-" + slugify(platformLink.label);
                     links.appendChild(link);
                 });
                 item.appendChild(links);
@@ -1680,8 +1699,8 @@
             if (resolvedOffers.length > 0) {
                 const offersClass = isPortalWithOffers ? "offers portal-offers" : "offers";
                 const offers = createElement("ul", offersClass);
-                resolvedOffers.forEach(function (resolved) {
-                    offers.appendChild(createOfferItem(resolved.offer, glowCard, !resolved.isReference));
+                resolvedOffers.forEach(function (resolved, index) {
+                    offers.appendChild(createOfferItem(resolved.offer, glowCard, !resolved.isReference, site.offers[index].offerId));
                 });
                 card.appendChild(offers);
             }
@@ -1775,11 +1794,19 @@
             }
             const updatePageEndSpace = initializePageEndSpace(container);
             initializeScrollTimeline(container, data.timelineFullRowHover !== false, updatePageEndSpace);
-            openSectionFromHash(window.location.hash);
+            const hashTarget = openSectionFromHash(window.location.hash);
+            if (window.location.hash && hashTarget) {
+                requestAnimationFrame(function () {
+                    hashTarget.scrollIntoView();
+                });
+            }
         }
 
         window.addEventListener("hashchange", function () {
-            openSectionFromHash(window.location.hash);
+            const hashTarget = openSectionFromHash(window.location.hash);
+            if (hashTarget && /^#offer-position-\d+$/.test(window.location.hash)) {
+                hashTarget.scrollIntoView();
+            }
         });
 
         function showError(message) {
@@ -1826,6 +1853,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "cure-alzheimers-fund",
                             "amount": "(good karma)",
                             "hideTimelineAmount": true,
                             "name": "Cure Alzheimer's Fund (DoC Supported Charity)",
@@ -1848,6 +1876,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "limited-quickbooks",
                             "offerRef": "topcashback-quickbooks"
                         }
                     ]
@@ -1855,6 +1884,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "limited-spruce-money",
                             "offerRef": "spruce-money"
                         }
                     ]
@@ -1862,6 +1892,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "limited-shopback-new-user",
                             "offerRef": "shopback-new-user",
                             "name": "ShopBack (New User)"
                         }
@@ -1870,6 +1901,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "limited-public-brokerage",
                             "offerRef": "public-brokerage"
                         }
                     ]
@@ -1877,7 +1909,8 @@
                 {
                     "offers": [
                         {
-                            "offerRef": "capital-one-shopping",
+                            "offerId": "limited-capital-one-shopping",
+                            "offerRef": "capital-one-shopping-new-user",
                             "name": "Capital One Shopping (New User)"
                         }
                     ]
@@ -1891,6 +1924,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "chime-bonus-stack",
                             "id": "chime-bonus-stack",
                             "amount": "$300 + $417",
                             "name": "Chime",
@@ -1969,6 +2003,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "rho-business",
                             "amount": "$500/$1000",
                             "name": "Rho (Business)",
                             "requirements": "Maintain $20k/$100k average balance for 30 days within 90 days.",
@@ -1996,6 +2031,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "brex-business",
                             "amount": "$500/$1000",
                             "name": "Brex (Business)",
                             "url": "https://www.brex.com/signup?rc=Gq8GBCh",
@@ -2007,6 +2043,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "moneylion",
                             "amount": "$55",
                             "name": "MoneyLion",
                             "url": "https://mlion.us/$Someguyref",
@@ -2035,6 +2072,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "varo",
                             "amount": "$100",
                             "name": "Varo",
                             "url": "https://www.varomoney.com/r3/?r=Joshua32277",
@@ -2046,6 +2084,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "onepay",
                             "amount": "$50",
                             "name": "OnePay",
                             "url": "https://web.onepay.com/wlink/refer-a-friend?product=one_banking&referral_code=Sqfk8SWSG&referrer_campaign_id=campaign.8e50139f-839f-4274-ba41-dd991a0b0eb6",
@@ -2057,6 +2096,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "simmons-bank",
                             "amount": "$50/$100",
                             "name": "Simmons Bank",
                             "url": "https://io.referlive.com/VqHsSR",
@@ -2113,7 +2153,7 @@
                     "url": "https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96",
                     "offers": [
                         {
-                            "offerId": "capital-one-shopping",
+                            "offerId": "capital-one-shopping-new-user",
                             "amount": "$80",
                             "name": "New User Offer",
                             "url": "https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96",
@@ -2140,6 +2180,7 @@
                     "url": "https://cashinstyle.com/?ref=someguyref",
                     "offers": [
                         {
+                            "offerId": "cashinstyle-chime",
                             "amount": "$417",
                             "name": "Chime",
                             "detailAnchor": "chime-bonus-stack",
@@ -2152,6 +2193,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-sofi-checking",
                             "amount": "$275",
                             "name": "SoFi Checking and Savings",
                             "requirements": "Make a direct deposit of $350",
@@ -2163,6 +2205,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-sofi-invest",
                             "amount": "$83",
                             "name": "SoFi Invest",
                             "requirements": "Deposit $25",
@@ -2174,6 +2217,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-webull",
                             "amount": "$70",
                             "name": "Webull",
                             "requirements": "Sign up, deposit $100 or more, and make a trade",
@@ -2185,6 +2229,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-farmers-dog",
                             "amount": "$66",
                             "name": "The Farmer's Dog",
                             "requirements": "Place order, smallest is $17",
@@ -2197,6 +2242,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-fanduel",
                             "amount": "$52",
                             "name": "FanDuel Sportsbook",
                             "requirements": "Deposit $10",
@@ -2213,6 +2259,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-acorns",
                             "amount": "$50",
                             "name": "Acorns",
                             "requirements": "Open a new account and set up a recurring deposit of $5 or more",
@@ -2224,6 +2271,7 @@
                             ]
                         },
                         {
+                            "offerId": "cashinstyle-uphold",
                             "amount": "$22",
                             "name": "Uphold",
                             "requirements": "Make first trade",
@@ -2241,6 +2289,7 @@
                     "url": "https://app.kashkick.com?ref=NtGaBW3hSh3A",
                     "offers": [
                         {
+                            "offerId": "kashkick-chime",
                             "amount": "$260",
                             "name": "Chime",
                             "url": "https://app.kashkick.com/?offer-id=rDXOWNpqI0qs&ref=NtGaBW3hSh3A",
@@ -2248,6 +2297,7 @@
                             "requirements": "Receive a $200 direct deposit within 90 days"
                         },
                         {
+                            "offerId": "kashkick-onepay",
                             "amount": "$125",
                             "name": "OnePay",
                             "url": "https://app.kashkick.com/?offer-id=beqIJNVILqxW&ref=NtGaBW3hSh3A",
@@ -2260,6 +2310,7 @@
                     "url": "https://gemsloot.com/?aff=someguy",
                     "offers": [
                         {
+                            "offerId": "gemsloot-chime",
                             "amount": "$390",
                             "name": "Chime",
                             "url": "https://gemsloot.com/?aff=someguy",
@@ -2267,6 +2318,7 @@
                             "requirements": "Direct Deposit $200"
                         },
                         {
+                            "offerId": "gemsloot-ark7",
                             "amount": "$86",
                             "name": "Ark7",
                             "url": "https://gemsloot.com/?aff=someguy",
@@ -2280,6 +2332,7 @@
                     "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl",
                     "offers": [
                         {
+                            "offerId": "earnopolis-chime",
                             "amount": "$317",
                             "name": "Chime",
                             "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl",
@@ -2316,6 +2369,7 @@
                     "url": "https://joinkudos.go.link/fI1Lo?adj_label=PINE_KUDOS78",
                     "offers": [
                         {
+                            "offerId": "kudos-new-user",
                             "amount": "$20",
                             "name": "New User Offer",
                             "url": "https://joinkudos.go.link/fI1Lo?adj_label=PINE_KUDOS78",
@@ -2352,6 +2406,7 @@
                             }
                         },
                         {
+                            "offerId": "topcashback-chime",
                             "amount": "$100",
                             "name": "Chime",
                             "url": "https://www.topcashback.com/ref/somethingusername/chime-us/",
@@ -2405,6 +2460,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "roots",
                             "amount": "$110",
                             "name": "Roots",
                             "description": "Investing in single-family rental homes and residential real estate.",
@@ -2443,6 +2499,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "groundfloor",
                             "amount": "$50",
                             "name": "Groundfloor",
                             "description": "Short-term real estate debt investing.",
@@ -2477,6 +2534,7 @@
                 {
                     "offers": [
                         {
+                            "offerId": "binance-us",
                             "amount": "$10",
                             "name": "Binance.US",
                             "url": "https://www.binance.us/universal_JHHGDSKDJ/auth/registration?ref=615072407",
