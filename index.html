@@ -862,6 +862,7 @@
     <script>
         // Every displayed offer needs a unique, permanent offerId for its shareable link.
         // Reuse an offer with { offerId: "unique-instance-id", offerRef: "offer-id", name?: "Override" }.
+        // Set "expired": true on an offer to hide it and its references, or on an offerRef to hide only that copy.
         // Set timelineFullRowHover: false at the JSON root to limit hover to ticks and text.
         // Offer flags hideTimelineAmount and hideTimelineHoverLabel independently hide static amounts and hover labels.
         // Sections are open by default; set "collapsed": true on a section to start it closed.
@@ -1130,6 +1131,9 @@
                         }
                         if (displayedOfferIds.has(offer.offerId)) {
                             throw new Error("Duplicate offerId: " + offer.offerId);
+                        }
+                        if (Object.prototype.hasOwnProperty.call(offer, "expired") && typeof offer.expired !== "boolean") {
+                            throw new Error("Offer expired must be a boolean: " + offer.offerId);
                         }
                         displayedOfferIds.add(offer.offerId);
                         if (Object.prototype.hasOwnProperty.call(offer, "offerRef")) {
@@ -1672,17 +1676,22 @@
         }
 
         function createSiteCard(site, offersById) {
-            const card = createElement("article", "site");
             const resolvedOffers = (site.offers || []).map(function (entry) {
-                return resolveOfferEntry(entry, offersById);
+                return { entry: entry, resolved: resolveOfferEntry(entry, offersById) };
+            }).filter(function (item) {
+                return item.entry.expired !== true && item.resolved.offer.expired !== true;
             });
+            if (!site.name && resolvedOffers.length === 0) {
+                return null;
+            }
+            const card = createElement("article", "site");
             const isPortalWithOffers = Boolean(site.name && resolvedOffers.length > 0);
 
             if (isPortalWithOffers) {
                 card.classList.add("site-portal");
             }
 
-            const glowCard = !site.name && resolvedOffers.length === 1 && resolvedOffers[0].offer.glow;
+            const glowCard = !site.name && resolvedOffers.length === 1 && resolvedOffers[0].resolved.offer.glow;
             if (glowCard) {
                 card.classList.add("site-highlight");
             }
@@ -1699,8 +1708,8 @@
             if (resolvedOffers.length > 0) {
                 const offersClass = isPortalWithOffers ? "offers portal-offers" : "offers";
                 const offers = createElement("ul", offersClass);
-                resolvedOffers.forEach(function (resolved, index) {
-                    offers.appendChild(createOfferItem(resolved.offer, glowCard, !resolved.isReference, site.offers[index].offerId));
+                resolvedOffers.forEach(function (item) {
+                    offers.appendChild(createOfferItem(item.resolved.offer, glowCard, !item.resolved.isReference, item.entry.offerId));
                 });
                 card.appendChild(offers);
             }
@@ -1729,7 +1738,10 @@
 
             const grid = createElement("div", "site-grid");
             (section.sites || []).forEach(function (site) {
-                grid.appendChild(createSiteCard(site, offersById));
+                const card = createSiteCard(site, offersById);
+                if (card) {
+                    grid.appendChild(card);
+                }
             });
             disclosure.appendChild(grid);
             wrapper.appendChild(disclosure);
@@ -1873,31 +1885,6 @@
         {
             "title": "Limited Time",
             "sites": [
-                {
-                    "offers": [
-                        {
-                            "offerId": "limited-quickbooks",
-                            "offerRef": "topcashback-quickbooks"
-                        }
-                    ]
-                },
-                {
-                    "offers": [
-                        {
-                            "offerId": "limited-spruce-money",
-                            "offerRef": "spruce-money"
-                        }
-                    ]
-                },
-                {
-                    "offers": [
-                        {
-                            "offerId": "limited-shopback-new-user",
-                            "offerRef": "shopback-new-user",
-                            "name": "ShopBack (New User)"
-                        }
-                    ]
-                },
                 {
                     "offers": [
                         {
@@ -2131,7 +2118,7 @@
                     "offers": [
                         {
                             "offerId": "spruce-money",
-                            "amount": "$100",
+                            "amount": "$50",
                             "name": "Spruce Money",
                             "url": "https://k10iq.app.link/invite/Vvu2Sb04cyOhyeEIVLfPRX7G",
                             "requirements": [
@@ -2346,7 +2333,7 @@
                     "url": "https://app.shopback.com/5480u2cNk8b",
                     "offers": [
                         {
-                            "amount": "$30",
+                            "amount": "$15",
                             "offerId": "shopback-new-user",
                             "name": "New User Offer",
                             "url": "https://app.shopback.com/5480u2cNk8b",
@@ -2385,6 +2372,7 @@
                     "offers": [
                         {
                             "offerId": "topcashback-quickbooks",
+                            "expired": true,
                             "amount": "$58",
                             "name": "QuickBooks",
                             "url": "https://www.topcashback.com/ref/somethingusername/quickbooks",
