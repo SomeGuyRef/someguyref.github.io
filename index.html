@@ -869,6 +869,7 @@
         // Section titles are defined once in JSON; showInNavigation includes that title in the top navigation.
         // JSON shape: { emails?, sections: [ { title, sites: [ { name?, url?, note?, offers?[] } ] } ] }
         // Offer collapsibles use a "blocks" array; each block picks a "preset" (label + colors) and may override label/color.
+        // Analytics uses offer IDs, block labels, and hostnames without leading www. or trailing .com; query strings are ignored.
         let emailsMap = {};
         let legacyScrollTargets = [];
         const sectionAnimations = new WeakMap();
@@ -910,7 +911,7 @@
             }
         }
 
-        function createEmailReveal(encoded, iconOnly) {
+        function createEmailReveal(encoded, iconOnly, analyticsId) {
             const button = createElement("button", iconOnly ? "section-contact-reveal" : "reveal-email");
             button.type = "button";
             let icon;
@@ -950,6 +951,7 @@
                     button.replaceWith(link);
                 }
                 link.focus();
+                trackAnalyticsEvent(analyticsId);
             });
             return button;
         }
@@ -989,7 +991,7 @@
             return Promise.resolve(copyTextFallback(text));
         }
 
-        function createCopyCodeButton(code) {
+        function createCopyCodeButton(code, analyticsPath) {
             const button = createElement("button", "copy-code");
             button.type = "button";
             button.setAttribute("aria-label", "Copy referral code " + code);
@@ -1039,11 +1041,12 @@
                 copyTextToClipboard(code).then(showFeedback, function () {
                     showFeedback(false);
                 });
+                trackAnalyticsEvent(analyticsPath + "-copy-" + encodeURIComponent(code));
             });
             return button;
         }
 
-        function linkifyText(text) {
+        function linkifyText(text, analyticsPath) {
             const fragment = document.createDocumentFragment();
             const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\[copy:[^\]]+\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+|\[email(?::[\w-]+)?\]|\n)/g;
             let lastIndex = 0;
@@ -1062,7 +1065,7 @@
                     underline.textContent = matched.slice(2, -2);
                     fragment.appendChild(underline);
                 } else if (matched.startsWith("[copy:")) {
-                    fragment.appendChild(createCopyCodeButton(matched.slice(6, -1)));
+                    fragment.appendChild(createCopyCodeButton(matched.slice(6, -1), analyticsPath));
                 } else if (matched === "\n") {
                     fragment.appendChild(createElement("br"));
                 } else if (matched.startsWith("[") && matched.indexOf("](") !== -1) {
@@ -1070,6 +1073,7 @@
                     const link = createElement("a");
                     link.href = matched.slice(splitIndex + 2, -1);
                     link.textContent = matched.slice(1, splitIndex);
+                    link.dataset.gc = analyticsPath;
                     fragment.appendChild(link);
                 } else if (matched.startsWith("[email")) {
                     const key = matched.length > 7 ? matched.slice(7, -1) : "default";
@@ -1077,12 +1081,13 @@
                     if (!encoded) {
                         fragment.appendChild(document.createTextNode(matched));
                     } else {
-                        fragment.appendChild(createEmailReveal(encoded, false));
+                        fragment.appendChild(createEmailReveal(encoded, false, analyticsPath + "-email-reveal-" + slugify(key)));
                     }
                 } else {
                     const link = createElement("a");
                     link.href = matched;
                     link.textContent = matched;
+                    link.dataset.gc = analyticsPath;
                     fragment.appendChild(link);
                 }
                 lastIndex = match.index + matched.length;
@@ -1114,6 +1119,95 @@
                 .replace(/&/g, " and ")
                 .replace(/[^a-z0-9]+/g, "-")
                 .replace(/^-+|-+$/g, "");
+        }
+
+        function finalizeTrackedLinks(container) {
+            const groups = new Map();
+            container.querySelectorAll("a[data-gc]").forEach(function (link) {
+                const url = new URL(link.href);
+                const hostname = url.hostname.toLowerCase();
+                const domain = hostname.replace(/^www\./, "").replace(/\.com$/, "");
+                const baseId = link.dataset.gc + "-" + slugify(domain);
+                const destination = url.origin + url.pathname + url.hash;
+                if (!groups.has(baseId)) {
+                    groups.set(baseId, new Map());
+                }
+                const destinations = groups.get(baseId);
+                if (!destinations.has(destination)) {
+                    destinations.set(destination, {
+                        destination: destination,
+                        host: url.host,
+                        protocol: url.protocol,
+                        pathname: url.pathname,
+                        hash: url.hash,
+                        links: []
+                    });
+                }
+                destinations.get(destination).links.push(link);
+            });
+
+            groups.forEach(function (destinations, baseId) {
+                const entries = Array.from(destinations.values());
+                const hosts = new Set(entries.map(function (entry) { return entry.host; }));
+                const protocols = new Set(entries.map(function (entry) { return entry.protocol; }));
+                entries.forEach(function (entry) {
+                    entry.parts = entry.pathname.split("/").filter(Boolean).map(slugify);
+                    if (entry.hash) {
+                        entry.parts.push(slugify(entry.hash));
+                    }
+                    if (hosts.size > 1) {
+                        entry.parts.unshift(slugify(entry.host));
+                    }
+                    if (protocols.size > 1) {
+                        entry.parts.unshift(slugify(entry.protocol));
+                    }
+                    if (entry.parts.length === 0) {
+                        entry.parts.push("root");
+                    }
+                    entry.length = 1;
+                });
+
+                if (entries.length > 1) {
+                    let needsAnotherPass;
+                    do {
+                        needsAnotherPass = false;
+                        const suffixes = new Map();
+                        entries.forEach(function (entry) {
+                            const suffix = entry.parts.slice(0, entry.length).join("-");
+                            if (!suffixes.has(suffix)) {
+                                suffixes.set(suffix, []);
+                            }
+                            suffixes.get(suffix).push(entry);
+                        });
+                        suffixes.forEach(function (matchingEntries) {
+                            if (matchingEntries.length > 1) {
+                                matchingEntries.forEach(function (entry) {
+                                    if (entry.length < entry.parts.length) {
+                                        entry.length++;
+                                        needsAnotherPass = true;
+                                    }
+                                });
+                            }
+                        });
+                    } while (needsAnotherPass);
+                }
+
+                entries.forEach(function (entry) {
+                    let id = baseId;
+                    if (entries.length > 1) {
+                        const suffix = entry.parts.slice(0, entry.length).join("-");
+                        const ambiguous = entries.some(function (other) {
+                            return other !== entry && other.parts.slice(0, other.length).join("-") === suffix;
+                        });
+                        id += ambiguous
+                            ? "/url/" + encodeURIComponent(entry.destination)
+                            : "-" + suffix;
+                    }
+                    entry.links.forEach(function (link) {
+                        link.dataset.gc = id;
+                    });
+                });
+            });
         }
 
         function collectReusableOffers(sections) {
@@ -1205,7 +1299,7 @@
             navContent.appendChild(links);
             const contact = createElement("div", "section-contact");
             if (emailsMap.default) {
-                contact.appendChild(createEmailReveal(emailsMap.default, true));
+                contact.appendChild(createEmailReveal(emailsMap.default, true, "navigation-email-reveal-default"));
             }
             navContent.appendChild(contact);
             nav.appendChild(navContent);
@@ -1402,7 +1496,7 @@
             return target;
         }
 
-        function createLinkedSiteTitle(site) {
+        function createLinkedSiteTitle(site, analyticsPath) {
             if (!site.name) {
                 return null;
             }
@@ -1411,7 +1505,7 @@
             if (site.url) {
                 const link = createElement("a", null, site.name);
                 link.href = site.url;
-                link.dataset.gc = slugify(site.name);
+                link.dataset.gc = analyticsPath;
                 title.appendChild(link);
             } else {
                 title.textContent = site.name;
@@ -1419,7 +1513,7 @@
             return title;
         }
 
-        function buildBlockList(items, ordered, nested) {
+        function buildBlockList(items, ordered, nested, analyticsPath) {
             const list = createElement(ordered ? "ol" : "ul", nested ? "instructions-sublist" : (ordered ? "instructions-list" : null));
             if (!ordered && !nested) {
                 list.style.margin = "2px 0 0";
@@ -1428,7 +1522,7 @@
             items.forEach(function (entry) {
                 const li = createElement("li");
                 if (entry && typeof entry === "object") {
-                    const text = linkifyText(entry.text || "");
+                    const text = linkifyText(entry.text || "", analyticsPath);
                     if (entry.small) {
                         const small = createElement("small");
                         small.appendChild(text);
@@ -1438,10 +1532,10 @@
                     }
                     const substeps = Array.isArray(entry.substeps) ? entry.substeps : [];
                     if (substeps.length > 0) {
-                        li.appendChild(buildBlockList(substeps, false, true));
+                        li.appendChild(buildBlockList(substeps, false, true, analyticsPath));
                     }
                 } else {
-                    li.appendChild(linkifyText(entry));
+                    li.appendChild(linkifyText(entry, analyticsPath));
                 }
                 list.appendChild(li);
             });
@@ -1465,8 +1559,9 @@
             };
         }
 
-        function createBlock(block) {
+        function createBlock(block, analyticsPath) {
             const resolved = resolveBlock(block);
+            analyticsPath += "-" + slugify(resolved.label);
             if (resolved.items.length === 0) {
                 return null;
             }
@@ -1478,7 +1573,7 @@
                 const summary = createElement("summary", null, resolved.label);
                 summary.style.color = resolved.textColor;
                 details.appendChild(summary);
-                details.appendChild(buildBlockList(resolved.items, resolved.ordered));
+                details.appendChild(buildBlockList(resolved.items, resolved.ordered, false, analyticsPath));
                 return details;
             }
             const wrapper = createElement("div", "requirement");
@@ -1486,11 +1581,11 @@
             if (singleText) {
                 const emphasis = createElement("em");
                 emphasis.appendChild(document.createTextNode(resolved.label + ": "));
-                emphasis.appendChild(linkifyText(resolved.items[0]));
+                emphasis.appendChild(linkifyText(resolved.items[0], analyticsPath));
                 wrapper.appendChild(emphasis);
             } else {
                 wrapper.appendChild(createElement("em", null, resolved.label + ":"));
-                wrapper.appendChild(buildBlockList(resolved.items, resolved.ordered));
+                wrapper.appendChild(buildBlockList(resolved.items, resolved.ordered, false, analyticsPath));
             }
             return wrapper;
         }
@@ -1547,13 +1642,13 @@
 
             const amount = createElement("span", "amount", offer.amount || "");
             const name = createElement("span", "name", offer.name || "");
-            const analyticsId = slugify(offer.name);
+            const analyticsPath = offerId;
             const offerUrl = offer.url || (Array.isArray(offer.links) && offer.links.length === 1 ? offer.links[0].url : "");
 
             if (offerUrl) {
                 const link = createElement("a", "offer-link");
                 link.href = offerUrl;
-                link.dataset.gc = analyticsId;
+                link.dataset.gc = analyticsPath + "-offer";
                 link.appendChild(amount);
                 link.appendChild(name);
                 topLine.appendChild(link);
@@ -1588,7 +1683,7 @@
             if (offer.description) {
                 const description = createElement("span", "description");
                 description.appendChild(document.createTextNode(" - "));
-                description.appendChild(linkifyText(offer.description));
+                description.appendChild(linkifyText(offer.description, analyticsPath + "-description"));
                 topLine.appendChild(description);
             }
 
@@ -1608,7 +1703,7 @@
                 if (requirements.length === 1) {
                     const emphasis = createElement("em");
                     emphasis.appendChild(document.createTextNode("Requirement: "));
-                    emphasis.appendChild(linkifyText(requirements[0]));
+                    emphasis.appendChild(linkifyText(requirements[0], analyticsPath + "-requirements"));
                     requirementsEl.appendChild(emphasis);
                 } else {
                     const label = createElement("em", null, "Requirements:");
@@ -1618,7 +1713,7 @@
                     list.style.paddingLeft = "20px";
                     requirements.forEach(function (entry) {
                         const li = createElement("li");
-                        li.appendChild(linkifyText(entry));
+                        li.appendChild(linkifyText(entry, analyticsPath + "-requirements"));
                         list.appendChild(li);
                     });
                     requirementsEl.appendChild(list);
@@ -1643,7 +1738,7 @@
             }
 
             collectOfferBlocks(offer).forEach(function (block) {
-                const blockEl = createBlock(block);
+                const blockEl = createBlock(block, analyticsPath);
                 if (blockEl) {
                     item.appendChild(blockEl);
                 }
@@ -1655,6 +1750,7 @@
                 emphasis.appendChild(document.createTextNode("Official Terms: "));
                 const link = createElement("a", null, "Link");
                 link.href = offer.terms;
+                link.dataset.gc = analyticsPath + "-terms";
                 emphasis.appendChild(link);
                 terms.appendChild(emphasis);
                 item.appendChild(terms);
@@ -1666,7 +1762,7 @@
                 offer.links.forEach(function (platformLink) {
                     const link = createElement("a", "chip", platformLink.label);
                     link.href = platformLink.url;
-                    link.dataset.gc = analyticsId + "-" + slugify(platformLink.label);
+                    link.dataset.gc = analyticsPath + "-platform-" + slugify(platformLink.label);
                     links.appendChild(link);
                 });
                 item.appendChild(links);
@@ -1675,7 +1771,7 @@
             return item;
         }
 
-        function createSiteCard(site, offersById) {
+        function createSiteCard(site, offersById, sectionTitle) {
             const resolvedOffers = (site.offers || []).map(function (entry) {
                 return { entry: entry, resolved: resolveOfferEntry(entry, offersById) };
             }).filter(function (item) {
@@ -1696,7 +1792,8 @@
                 card.classList.add("site-highlight");
             }
 
-            const title = createLinkedSiteTitle(site);
+            const portalPath = "portal-" + slugify(sectionTitle) + "-" + slugify(site.name);
+            const title = createLinkedSiteTitle(site, portalPath);
             if (title) {
                 card.appendChild(title);
             }
@@ -1738,7 +1835,7 @@
 
             const grid = createElement("div", "site-grid");
             (section.sites || []).forEach(function (site) {
-                const card = createSiteCard(site, offersById);
+                const card = createSiteCard(site, offersById, section.title);
                 if (card) {
                     grid.appendChild(card);
                 }
@@ -1799,6 +1896,7 @@
             sections.forEach(function (section, index) {
                 replacement.appendChild(createSection(section, index, offersById));
             });
+            finalizeTrackedLinks(replacement);
             content.remove();
             container.appendChild(replacement);
             if (tableOfContents) {
@@ -1839,16 +1937,29 @@
             }
         });
 
-        document.addEventListener("click", function (event) {
-            const link = event.target.closest("a[data-gc]");
-            if (!link || !window.goatcounter || typeof window.goatcounter.count !== "function") {
+        function trackAnalyticsEvent(analyticsId) {
+            if (!window.goatcounter || typeof window.goatcounter.count !== "function") {
                 return;
             }
             window.goatcounter.count({
-                path: "ref/" + link.dataset.gc,
-                title: link.dataset.gc,
+                path: "ref/" + analyticsId,
+                title: analyticsId,
                 event: true
             });
+        }
+
+        function trackLinkClick(event) {
+            const link = event.target.closest("a[data-gc]");
+            if (link) {
+                trackAnalyticsEvent(link.dataset.gc);
+            }
+        }
+
+        document.addEventListener("click", trackLinkClick);
+        document.addEventListener("auxclick", function (event) {
+            if (event.button === 1) {
+                trackLinkClick(event);
+            }
         });
     </script>
 
