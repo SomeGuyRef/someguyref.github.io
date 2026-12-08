@@ -1417,12 +1417,16 @@
                 const offerCount = targets.length - sectionCount;
                 const sectionHeight = labelHeight + 8;
                 const minimumHeight = sectionCount * sectionHeight + offerCount * 4;
-                const condensed = offerCount > 0 && availableHeight < targets.length * (labelHeight + 4);
                 const availableOfferHeight = offerCount > 0
                     ? (availableHeight - sectionCount * sectionHeight) / offerCount
                     : 0;
-                const requiredScale = (availableOfferHeight - 4) / labelHeight;
                 const minimumScale = minimumOfferFontPercent / 100;
+                const maximumGap = 3;
+                const minimumGap = 0;
+                // The gap shrinks linearly from maximumGap at 100% text to minimumGap at the minimum text size.
+                const gapPerScale = minimumScale < 1 ? (maximumGap - minimumGap) / (1 - minimumScale) : 0;
+                const requiredScale = (availableOfferHeight - maximumGap + gapPerScale) / (labelHeight + gapPerScale);
+                const condensed = offerCount > 0 && requiredScale < 1;
                 const fontScale = condensed ? Math.max(minimumScale, Math.min(1, requiredScale)) : 1;
                 nav.style.setProperty("--timeline-section-height", sectionHeight + "px");
                 nav.style.setProperty("--timeline-offer-font-scale", fontScale);
