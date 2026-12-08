@@ -221,6 +221,20 @@
             opacity: 0.4;
         }
 
+        .scroll-timeline-tick:not(.scroll-timeline-section) .scroll-timeline-label {
+            font-size: calc(0.8rem * var(--timeline-offer-font-scale, 1));
+        }
+
+        .scroll-timeline-tick:not(.scroll-timeline-section):hover,
+        .scroll-timeline-tick:not(.scroll-timeline-section):focus-visible {
+            z-index: 1;
+        }
+
+        .scroll-timeline-tick:not(.scroll-timeline-section):hover .scroll-timeline-label,
+        .scroll-timeline-tick:not(.scroll-timeline-section):focus-visible .scroll-timeline-label {
+            font-size: 0.8rem;
+        }
+
         .scroll-timeline-tick:hover .scroll-timeline-label,
         .scroll-timeline-tick:focus-visible .scroll-timeline-label {
             opacity: 1;
@@ -266,6 +280,7 @@
             display: inline;
         }
 
+        .scroll-timeline-condensed .scroll-timeline-section,
         .scroll-timeline-compact .scroll-timeline-section {
             flex: 0 0 var(--timeline-section-height);
         }
@@ -467,6 +482,10 @@
             .scroll-timeline-tick::before,
             .scroll-timeline-label {
                 transition: opacity 150ms ease;
+            }
+
+            .scroll-timeline-tick:not(.scroll-timeline-section) .scroll-timeline-label {
+                transition: opacity 150ms ease, font-size 120ms ease;
             }
 
             .scroll-timeline-description {
@@ -864,6 +883,7 @@
         // Reuse an offer with { offerId: "unique-instance-id", offerRef: "offer-id", name?: "Override" }.
         // Set "expired": true on an offer to hide it and its references, or on an offerRef to hide only that copy.
         // Set timelineFullRowHover: false at the JSON root to limit hover to ticks and text.
+        // Set timelineMinimumOfferFontPercent to the smallest offer-text size allowed before amounts are hidden (100 disables shrinking).
         // Offer flags hideTimelineAmount and hideTimelineHoverLabel independently hide static amounts and hover labels.
         // Sections are open by default; set "collapsed": true on a section to start it closed.
         // Section titles are defined once in JSON; showInNavigation includes that title in the top navigation.
@@ -1319,7 +1339,7 @@
             document.documentElement.style.setProperty("--section-nav-height", nav.offsetHeight + 12 + "px");
         }
 
-        function initializeScrollTimeline(container, fullRowHover, updatePageEndSpace) {
+        function initializeScrollTimeline(container, fullRowHover, minimumOfferFontPercent, updatePageEndSpace) {
             const targets = Array.from(container.querySelectorAll(".section, [data-scroll-title]"));
             if (targets.length === 0) {
                 return;
@@ -1392,12 +1412,22 @@
             function updateDensity() {
                 const style = getComputedStyle(nav);
                 const availableHeight = window.innerHeight - parseFloat(style.top) - parseFloat(style.bottom);
-                const labelHeight = parseFloat(getComputedStyle(nav.querySelector(".scroll-timeline-label")).lineHeight);
+                const labelHeight = parseFloat(getComputedStyle(nav.querySelector(".scroll-timeline-section .scroll-timeline-label")).lineHeight);
                 const sectionCount = nav.querySelectorAll(".scroll-timeline-section").length;
+                const offerCount = targets.length - sectionCount;
                 const sectionHeight = labelHeight + 8;
-                const minimumHeight = sectionCount * sectionHeight + (targets.length - sectionCount) * 4;
+                const minimumHeight = sectionCount * sectionHeight + offerCount * 4;
+                const condensed = offerCount > 0 && availableHeight < targets.length * (labelHeight + 4);
+                const availableOfferHeight = offerCount > 0
+                    ? (availableHeight - sectionCount * sectionHeight) / offerCount
+                    : 0;
+                const requiredScale = (availableOfferHeight - 4) / labelHeight;
+                const minimumScale = minimumOfferFontPercent / 100;
+                const fontScale = condensed ? Math.max(minimumScale, Math.min(1, requiredScale)) : 1;
                 nav.style.setProperty("--timeline-section-height", sectionHeight + "px");
-                nav.classList.toggle("scroll-timeline-compact", availableHeight < targets.length * (labelHeight + 4));
+                nav.style.setProperty("--timeline-offer-font-scale", fontScale);
+                nav.classList.toggle("scroll-timeline-condensed", condensed);
+                nav.classList.toggle("scroll-timeline-compact", condensed && requiredScale < minimumScale);
                 nav.classList.toggle("scroll-timeline-too-short", availableHeight < minimumHeight);
                 ticks.forEach(function (tick) {
                     const amount = tick.querySelector(".scroll-timeline-amount");
@@ -1880,6 +1910,13 @@
         }
 
         function renderPage(data) {
+            const minimumOfferFontPercent = data.timelineMinimumOfferFontPercent === undefined
+                ? 80
+                : data.timelineMinimumOfferFontPercent;
+            if (typeof minimumOfferFontPercent !== "number" || !Number.isFinite(minimumOfferFontPercent) ||
+                minimumOfferFontPercent <= 0 || minimumOfferFontPercent > 100) {
+                throw new Error("timelineMinimumOfferFontPercent must be a number greater than 0 and at most 100.");
+            }
             emailsMap = data.emails || {};
             const sections = data.sections || [];
             const offersById = collectReusableOffers(sections);
@@ -1903,7 +1940,7 @@
                 initializeStickyNavigation(tableOfContents, navSentinel);
             }
             const updatePageEndSpace = initializePageEndSpace(container);
-            initializeScrollTimeline(container, data.timelineFullRowHover !== false, updatePageEndSpace);
+            initializeScrollTimeline(container, data.timelineFullRowHover !== false, minimumOfferFontPercent, updatePageEndSpace);
             const hashTarget = openSectionFromHash(window.location.hash);
             if (window.location.hash && hashTarget) {
                 requestAnimationFrame(function () {
@@ -1966,6 +2003,7 @@
     <script id="offers-data" type="application/json">
 {
     "timelineFullRowHover": true,
+    "timelineMinimumOfferFontPercent": 80,
     "emails": {
         "default": "c29tZWd1eXJlZkBhdG9taWNtYWlsLmlv"
     },
