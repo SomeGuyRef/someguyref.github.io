@@ -708,6 +708,21 @@
             font-style: italic;
         }
 
+        /* Collapses with the title's 12px bottom margin to leave a 6px gap. */
+        .site-title+.note {
+            margin-top: -6px;
+        }
+
+        .note+.offers {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #d9e1d7;
+        }
+
+        .inline-warning {
+            color: #c2410c;
+        }
+
         .reveal-email {
             background: none;
             border: 1px dashed #0a4d72;
@@ -1068,7 +1083,7 @@
 
         function linkifyText(text, analyticsPath) {
             const fragment = document.createDocumentFragment();
-            const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\[copy:[^\]]+\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+|\[email(?::[\w-]+)?\]|\n)/g;
+            const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\[copy:[^\]]+\]|\[warning:[^\]]+\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+|\[email(?::[\w-]+)?\]|\n)/g;
             let lastIndex = 0;
             let match;
             while ((match = pattern.exec(text)) !== null) {
@@ -1086,6 +1101,8 @@
                     fragment.appendChild(underline);
                 } else if (matched.startsWith("[copy:")) {
                     fragment.appendChild(createCopyCodeButton(matched.slice(6, -1), analyticsPath));
+                } else if (matched.startsWith("[warning:")) {
+                    fragment.appendChild(createElement("strong", "inline-warning", matched.slice(9, -1)));
                 } else if (matched === "\n") {
                     fragment.appendChild(createElement("br"));
                 } else if (matched.startsWith("[") && matched.indexOf("](") !== -1) {
@@ -2085,7 +2102,7 @@
                                     "label": "Stack Instructions",
                                     "collapsible": true,
                                     "items": [
-                                        "**Stack Overview**: Referral ($100) + Promo Code ($200) + Cashback Portal ($100-$400) = $400-$700 bonus (per churn)",
+                                        "[warning:Stack no longer works with the promo code. Referral and portal only. (updated stack instructions coming soon)]\n**Stack Overview**: Referral ($100) + Promo Code ($200) + Cashback Portal ($100-$400) = $400-$700 bonus (per churn)",
                                         {
                                             "text": "Open my [Chime referral link](https://www.chime.com/r/terrellwhite/?c=s) in one tab and leave it open without signing up.",
                                             "substeps": [
@@ -2101,11 +2118,12 @@
                                                 {
                                                     "text": "Offer Wall Portals",
                                                     "substeps": [
-                                                        "[CashInStyle - $417 (RevU)](https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref)",
-                                                        "[GemsLoot - $390 (RevU)](https://gemsloot.com/?aff=someguy)",
-                                                        "[Earnopolis - $317 (PrimeEarn or RevU)](https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl)",
+                                                        "[CashInStyle - $417 (RevU or AdscendMedia)](https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref)",
+                                                        "[GemsLoot - $350 (RevU, BitLabs, WaxRewards, PixyLabs, or Lootably)](https://gemsloot.com/?aff=someguy)",
+                                                        "[Earnopolis - $317 (EdgeCash, AdscendMedia, RevU, or Prime Earn)](https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl)",
+                                                        "[EarnLab - $407 (RevU, EdgeCash, or Lootably)](https://earnlab.com/r/someguy)",
                                                         {
-                                                            "text": "*Recommended: Don't repeat offers through the same offer wall (ie. RevU, PrimeEarn) across portals; doing so may risk denied payment or account closure. Some portals offer multiple offer walls, so plan accordingly.",
+                                                            "text": "*Recommended: Don't repeat offers through the same offer wall (ie. RevU, PrimeEarn) across portals; doing so may risk denied payment or account closure. Some portals offer multiple offer walls, so plan accordingly. Doing multiple Chime offers within the same portal may not be allowed.  Also it is a good idea to use a different email for each portal, since that email behind the scenes is used to associated with the offer walls.  Using different emails may allow doing the same offer wall across portals (at your own risk).",
                                                             "small": true
                                                         }
                                                     ]
@@ -2124,7 +2142,8 @@
                                                         }
                                                     ]
                                                 },
-                                                "[TopCashBack - $100](https://www.topcashback.com/ref/somethingusername/chime-us/)"
+                                                "[TopCashBack - $100](https://www.topcashback.com/ref/somethingusername/chime-us/)",
+                                                "[ActiveJunky - $200](https://www.activejunky.com/invite/1961483)"
                                             ]
                                         },
                                         "After entering your email on the cashback offer signup page, check that the referral bonus is shown. This confirms the referral was applied.",
@@ -2454,12 +2473,27 @@
                     ]
                 },
                 {
+                    "name": "EarnLab",
+                    "url": "https://earnlab.com/r/someguy",
+                    "note": "Note: To unlock offers, click all the \"Premium Offers\" and say you already have the app. No need to install any of the apps.",
+                    "offers": [
+                        {
+                            "offerId": "earnlab-chime",
+                            "amount": "$407",
+                            "name": "Chime",
+                            "url": "https://earnlab.com/r/someguy",
+                            "detailAnchor": "chime-bonus-stack",
+                            "requirements": "Direct Deposit $200 within 30 days"
+                        }
+                    ]
+                },
+                {
                     "name": "GemsLoot",
                     "url": "https://gemsloot.com/?aff=someguy",
                     "offers": [
                         {
                             "offerId": "gemsloot-chime",
-                            "amount": "$390",
+                            "amount": "$350",
                             "name": "Chime",
                             "url": "https://gemsloot.com/?aff=someguy",
                             "detailAnchor": "chime-bonus-stack",
