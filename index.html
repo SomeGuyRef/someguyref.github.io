@@ -906,6 +906,7 @@
         // Offer collapsibles use a "blocks" array; each block picks a "preset" (label + colors) and may override label/color.
         // Analytics uses offer IDs, block labels, and hostnames without leading www. or trailing .com; query strings are ignored.
         let emailsMap = {};
+        let offersByIdForText = new Map();
         let legacyScrollTargets = [];
         const sectionAnimations = new WeakMap();
 
@@ -1083,7 +1084,7 @@
 
         function linkifyText(text, analyticsPath) {
             const fragment = document.createDocumentFragment();
-            const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\[copy:[^\]]+\]|\[warning:[^\]]+\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+|\[email(?::[\w-]+)?\]|\n)/g;
+            const pattern = /(\*\*[^*]+\*\*|__[^_]+__|\[copy:[^\]]+\]|\[warning:[^\]]+\]|\[offer-links:[a-z0-9-]+:[^\]]+\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s]+|\[email(?::[\w-]+)?\]|\n)/g;
             let lastIndex = 0;
             let match;
             while ((match = pattern.exec(text)) !== null) {
@@ -1103,13 +1104,37 @@
                     fragment.appendChild(createCopyCodeButton(matched.slice(6, -1), analyticsPath));
                 } else if (matched.startsWith("[warning:")) {
                     fragment.appendChild(createElement("strong", "inline-warning", matched.slice(9, -1)));
+                } else if (matched.startsWith("[offer-links:")) {
+                    const reference = matched.slice(13, -1);
+                    const separatorIndex = reference.indexOf(":");
+                    const offerId = reference.slice(0, separatorIndex);
+                    const portalName = reference.slice(separatorIndex + 1);
+                    const offer = offersByIdForText.get(offerId);
+                    if (!offer || !Array.isArray(offer.links) || offer.links.length === 0) {
+                        throw new Error("Unknown or empty offer-links reference: " + offerId);
+                    }
+                    const portalLink = createElement("a");
+                    portalLink.href = offer.url || offer.links[0].url;
+                    portalLink.dataset.gc = analyticsPath;
+                    portalLink.appendChild(createElement("strong", null, portalName));
+                    fragment.appendChild(portalLink);
+                    fragment.appendChild(document.createTextNode(": "));
+                    offer.links.forEach(function (offerLink, index) {
+                        if (index > 0) {
+                            fragment.appendChild(document.createTextNode(", "));
+                        }
+                        const link = createElement("a", null, offerLink.label);
+                        link.href = offerLink.url;
+                        link.dataset.gc = analyticsPath;
+                        fragment.appendChild(link);
+                    });
                 } else if (matched === "\n") {
                     fragment.appendChild(createElement("br"));
                 } else if (matched.startsWith("[") && matched.indexOf("](") !== -1) {
                     const splitIndex = matched.indexOf("](");
                     const link = createElement("a");
                     link.href = matched.slice(splitIndex + 2, -1);
-                    link.textContent = matched.slice(1, splitIndex);
+                    link.appendChild(linkifyText(matched.slice(1, splitIndex), analyticsPath));
                     link.dataset.gc = analyticsPath;
                     fragment.appendChild(link);
                 } else if (matched.startsWith("[email")) {
@@ -1367,6 +1392,28 @@
             });
             legacyScrollTargets = scrollTargets;
             const nav = createElement("nav", "scroll-timeline");
+            let lastSectionJump = null;
+            function rememberSectionJump(link) {
+                const jump = { link: link, scrollY: null };
+                let previousScrollY = window.scrollY;
+                let stableFrames = 0;
+                lastSectionJump = jump;
+                // Wait for smooth scrolling to finish before treating the position as the jump destination.
+                function waitForScrollEnd() {
+                    if (lastSectionJump !== jump) {
+                        return;
+                    }
+                    const currentScrollY = window.scrollY;
+                    stableFrames = Math.abs(currentScrollY - previousScrollY) < 1 ? stableFrames + 1 : 0;
+                    previousScrollY = currentScrollY;
+                    if (stableFrames >= 8) {
+                        jump.scrollY = currentScrollY;
+                    } else {
+                        requestAnimationFrame(waitForScrollEnd);
+                    }
+                }
+                requestAnimationFrame(waitForScrollEnd);
+            }
             nav.classList.toggle("scroll-timeline-full-hover", fullRowHover);
             nav.setAttribute("aria-label", "Offer scroll timeline");
             const ticks = targets.map(function (target, index) {
@@ -1409,7 +1456,8 @@
                 }
                 link.appendChild(text);
                 link.addEventListener("click", function (event) {
-                    if (isSection && window.location.hash === link.hash) {
+                    if (isSection && lastSectionJump && lastSectionJump.link === link &&
+                        lastSectionJump.scrollY !== null && Math.abs(window.scrollY - lastSectionJump.scrollY) < 2) {
                         const disclosure = target.querySelector(".section-disclosure");
                         if (disclosure.querySelector("summary").getAttribute("aria-expanded") === "true") {
                             event.preventDefault();
@@ -1418,6 +1466,15 @@
                         }
                     }
                     openSectionFromHash(link.hash);
+                    if (isSection) {
+                        if (window.location.hash === link.hash) {
+                            event.preventDefault();
+                            scrollTarget.scrollIntoView();
+                        }
+                        rememberSectionJump(link);
+                    } else {
+                        lastSectionJump = null;
+                    }
                 });
                 nav.appendChild(link);
                 return link;
@@ -1941,6 +1998,7 @@
             emailsMap = data.emails || {};
             const sections = data.sections || [];
             const offersById = collectReusableOffers(sections);
+            offersByIdForText = offersById;
             const content = document.getElementById("content");
             const container = document.querySelector("main.page");
             const replacement = document.createDocumentFragment();
@@ -2118,12 +2176,12 @@
                                                 {
                                                     "text": "Offer Wall Portals",
                                                     "substeps": [
-                                                        "[CashInStyle - $417 (RevU or AdscendMedia)](https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref)",
-                                                        "[GemsLoot - $350 (RevU, BitLabs, WaxRewards, PixyLabs, or Lootably)](https://gemsloot.com/?aff=someguy)",
-                                                        "[Earnopolis - $317 (EdgeCash, AdscendMedia, RevU, or Prime Earn)](https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl)",
-                                                        "[EarnLab - $407 (RevU, EdgeCash, or Lootably)](https://earnlab.com/r/someguy)",
+                                                        "[offer-links:cashinstyle-chime:CashInStyle]",
+                                                        "[offer-links:gemsloot-chime:GemsLoot]",
+                                                        "[offer-links:earnlab-chime:EarnLab]",
+                                                        "[offer-links:earnopolis-chime:Earnopolis]",
                                                         {
-                                                            "text": "*Recommended: Don't repeat offers through the same offer wall (ie. RevU, PrimeEarn) across portals; doing so may risk denied payment or account closure. Possibly using unique email addressess when signing up for each portal may cicrumvent that restriction (attempt at your risk). Some portals offer multiple offer walls, so plan accordingly. Doing multiple Chime offers within the same portal may not be allowed either (attempt at your risk).",
+                                                            "text": "*Recommended: Don't repeat offers through the same offer wall (ie. RevU, PrimeEarn) across portals; doing so may risk denied payment or account closure. Possibly using unique email addressess when signing up for each portal may circumvent that restriction (attempt at your risk). Some portals offer multiple offer walls, so plan accordingly. Doing multiple Chime offers within the same portal may not be allowed either (attempt at your risk).",
                                                             "small": true
                                                         }
                                                     ]
@@ -2348,14 +2406,19 @@
                     "offers": [
                         {
                             "offerId": "cashinstyle-chime",
-                            "amount": "$417",
+                            "amount": "$469",
                             "name": "Chime",
+                            "url": "https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref",
                             "detailAnchor": "chime-bonus-stack",
                             "requirements": "Direct Deposit $200",
                             "links": [
                                 {
-                                    "label": "All Platforms",
+                                    "label": "RevU ($469)",
                                     "url": "https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref"
+                                },
+                                {
+                                    "label": "AdscendMedia ($308)",
+                                    "url": "https://cashinstyle.com/walls/offers/45122144/chime?ref=someguyref"
                                 }
                             ]
                         },
@@ -2483,7 +2546,12 @@
                             "name": "Chime",
                             "url": "https://earnlab.com/r/someguy",
                             "detailAnchor": "chime-bonus-stack",
-                            "requirements": "Direct Deposit $200 within 30 days"
+                            "requirements": "Direct Deposit $200 within 30 days",
+                            "links": [
+                                { "label": "RevU ($407)", "url": "https://earnlab.com/r/someguy" },
+                                { "label": "EdgeCash ($281)", "url": "https://earnlab.com/r/someguy" },
+                                { "label": "Lootably ($113)", "url": "https://earnlab.com/r/someguy" }
+                            ]
                         }
                     ]
                 },
@@ -2495,15 +2563,37 @@
                             "offerId": "gemsloot-chime",
                             "amount": "$350",
                             "name": "Chime",
-                            "url": "https://gemsloot.com/?aff=someguy",
+                            "url": "https://gemsloot.com/earn?&modal=offer_3&name=RevU__60217&aff=someguy",
                             "detailAnchor": "chime-bonus-stack",
-                            "requirements": "Direct Deposit $200"
+                            "requirements": "Direct Deposit $200",
+                            "links": [
+                                {
+                                    "label": "RevU ($350)",
+                                    "url": "https://gemsloot.com/earn?&modal=offer_3&name=RevU__60217&aff=someguy"
+                                },
+                                {
+                                    "label": "BitLabs ($227)",
+                                    "url": "https://gemsloot.com/earn?&modal=offer_3&name=BitLabs__671773&aff=someguy"
+                                },
+                                {
+                                    "label": "WaxRewards ($145)",
+                                    "url": "https://gemsloot.com/earn?&modal=offer_3&name=WaxRewards__37-4386&aff=someguy"
+                                },
+                                {
+                                    "label": "PixyLabs ($135)",
+                                    "url": "https://gemsloot.com/earn?&modal=offer_3&name=PixyLabs__44622&aff=someguy"
+                                },
+                                {
+                                    "label": "Lootably ($90)",
+                                    "url": "https://gemsloot.com/earn?&modal=offer_3&name=Lootably__31-679290&aff=someguy"
+                                }
+                            ]
                         },
                         {
                             "offerId": "gemsloot-ark7",
-                            "amount": "$86",
+                            "amount": "$85",
                             "name": "Ark7",
-                            "url": "https://gemsloot.com/?aff=someguy",
+                            "url": "https://gemsloot.com/earn?&modal=offer_3&name=Lootably__88-862&aff=someguy",
                             "requirements": "Deposit and invest $150",
                             "details": "Hold time is 12 months.  Should be getting at least 4% APY though."
                         }
@@ -2519,7 +2609,13 @@
                             "name": "Chime",
                             "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl",
                             "detailAnchor": "chime-bonus-stack",
-                            "requirements": "Direct Deposit $200"
+                            "requirements": "Direct Deposit $200",
+                            "links": [
+                                { "label": "RevU ($317)", "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" },
+                                { "label": "AdscendMedia ($263)", "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" },
+                                { "label": "EdgeCash ($244)", "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" },
+                                { "label": "PrimeEarn ($111)", "url": "https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" }
+                            ]
                         }
                     ]
                 },
