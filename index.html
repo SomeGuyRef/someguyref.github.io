@@ -1,0 +1,1670 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Offer Links</title>
+    <script data-goatcounter="https://someguyref.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+    <style>
+        :root {
+            --bg-1: #f8f4ec;
+            --bg-2: #e8efe1;
+            --ink: #182026;
+            --muted: #4b5a66;
+            --card: #ffffffcc;
+            --line: #cfd8cd;
+            --accent: #0b6e4f;
+            --accent-2: #126782;
+            --link-hover: #b54708;
+            --easy: #1f7a1f;
+            --moderate: #8a5a00;
+            --shadow: 0 10px 30px rgba(24, 32, 38, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 12% 8%, #fff6dd 0%, transparent 30%),
+                radial-gradient(circle at 90% 15%, #d8f0ff 0%, transparent 30%),
+                linear-gradient(150deg, var(--bg-1), var(--bg-2));
+            background-color: var(--bg-2);
+            background-repeat: no-repeat;
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            line-height: 1.45;
+        }
+
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 28px 16px 40px;
+        }
+
+        .page-end-space {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 0;
+            overflow: hidden;
+            text-align: center;
+            color: var(--muted);
+            opacity: 0.25;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .page-end-space[hidden] {
+            display: none;
+        }
+
+        .hero {
+            padding: 0;
+            margin-bottom: 6px;
+            animation: rise-in 400ms ease-out;
+        }
+
+        .hero-image-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 0;
+        }
+
+        .hero-image {
+            width: min(280px, 72vw);
+            height: auto;
+            border-radius: 16px;
+            border: 15px solid #ffffff;
+            display: block;
+        }
+
+        .section {
+            margin-top: 24px;
+            scroll-margin-top: calc(var(--section-nav-height, 90px) + 10px);
+            animation: rise-in 420ms ease-out;
+        }
+
+        .offer {
+            scroll-margin-top: calc(var(--section-nav-height, 90px) + 10px);
+        }
+
+        .site-portal {
+            scroll-margin-top: calc(var(--section-nav-height, 90px) - 5px);
+        }
+
+        .site-portal .offer {
+            scroll-margin-top: calc(var(--section-nav-height, 90px) - 13px);
+        }
+
+        .scroll-timeline {
+            --timeline-space: max(14px, calc((100vw - 980px) / 2 - 18px));
+            position: fixed;
+            z-index: 20;
+            right: 6px;
+            top: calc(var(--section-nav-height, 90px) + 8px);
+            bottom: 8px;
+            width: var(--timeline-space);
+            display: flex;
+            flex-direction: column;
+            color: var(--accent-2);
+            pointer-events: none;
+        }
+
+        .scroll-timeline-tick {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            align-self: flex-end;
+            flex: 1;
+            min-height: 0;
+            width: max-content;
+            max-width: 100%;
+            min-width: 14px;
+            padding-right: 14px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .scroll-timeline-full-hover .scroll-timeline-tick {
+            pointer-events: none;
+        }
+
+        .scroll-timeline-full-hover .scroll-timeline-label {
+            pointer-events: none;
+        }
+
+        .scroll-timeline-full-hover .scroll-timeline-tick::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: min(var(--timeline-space), calc(var(--timeline-trigger-width, 14px) + 100px));
+            pointer-events: auto;
+        }
+
+        .scroll-timeline-full-hover .scroll-timeline-label {
+            align-self: stretch;
+        }
+
+        .scroll-timeline:not(.scroll-timeline-full-hover) .scroll-timeline-tick {
+            pointer-events: none;
+        }
+
+        .scroll-timeline-tick::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 1px;
+            background: currentColor;
+            opacity: 0.24;
+            pointer-events: auto;
+        }
+
+        .scroll-timeline-section::before {
+            content: none;
+        }
+
+        .scroll-timeline-section {
+            padding-right: 0;
+        }
+
+        .scroll-timeline-section .scroll-timeline-label {
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .scroll-timeline-section .scroll-timeline-description {
+            max-width: none;
+            opacity: 1;
+        }
+
+        .scroll-timeline-tick:hover::before,
+        .scroll-timeline-tick:focus-visible::before {
+            opacity: 1;
+        }
+
+        .scroll-timeline-tick[aria-current="location"]::before {
+            height: 2px;
+            opacity: 0.9;
+        }
+
+        .scroll-timeline-tick[aria-current="location"] .scroll-timeline-label {
+            opacity: 0.9;
+        }
+
+        .scroll-timeline-tick:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+        .scroll-timeline-label {
+            display: flex;
+            min-width: 0;
+            align-items: center;
+            white-space: nowrap;
+            color: inherit;
+            font-size: 0.8rem;
+            pointer-events: auto;
+            opacity: 0.4;
+        }
+
+        .scroll-timeline-tick:not(.scroll-timeline-section) .scroll-timeline-label {
+            font-size: calc(0.8rem * var(--timeline-offer-font-scale, 1));
+        }
+
+        .scroll-timeline-tick:not(.scroll-timeline-section):hover,
+        .scroll-timeline-tick:not(.scroll-timeline-section):focus-visible {
+            z-index: 1;
+        }
+
+        .scroll-timeline-tick:not(.scroll-timeline-section):hover .scroll-timeline-label,
+        .scroll-timeline-tick:not(.scroll-timeline-section):focus-visible .scroll-timeline-label {
+            font-size: 0.8rem;
+        }
+
+        .scroll-timeline-tick:hover .scroll-timeline-label,
+        .scroll-timeline-tick:focus-visible .scroll-timeline-label {
+            opacity: 1;
+        }
+
+        .scroll-timeline-description {
+            min-width: 0;
+            max-width: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        .scroll-timeline-description>span {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .scroll-timeline-amount {
+            flex-shrink: 0;
+        }
+
+        .scroll-timeline-tick:hover .scroll-timeline-description,
+        .scroll-timeline-tick:focus-visible .scroll-timeline-description {
+            max-width: 320px;
+            opacity: 1;
+        }
+
+        .scroll-timeline-amount+.scroll-timeline-description>span {
+            padding-left: 6px;
+        }
+
+        .scroll-timeline-hover-amount {
+            display: none;
+        }
+
+        .scroll-timeline-compact .scroll-timeline-amount {
+            display: none;
+        }
+
+        .scroll-timeline-compact .scroll-timeline-hover-amount {
+            display: inline;
+        }
+
+        .scroll-timeline-condensed .scroll-timeline-section,
+        .scroll-timeline-compact .scroll-timeline-section {
+            flex: 0 0 var(--timeline-section-height);
+        }
+
+        .scroll-timeline-compact .scroll-timeline-amount+.scroll-timeline-description>span {
+            padding-left: 0;
+        }
+
+        .scroll-timeline-too-short {
+            display: none;
+        }
+
+        .section-nav-sentinel {
+            height: 1px;
+            margin-bottom: -1px;
+        }
+
+        .section-nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            isolation: isolate;
+            margin: 6px 0 0;
+            padding: 6px 0;
+        }
+
+        .section-nav::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            z-index: -1;
+            background: var(--bg-2);
+            box-shadow: var(--shadow);
+            opacity: 0;
+        }
+
+        .section-nav.is-stuck::before,
+        .section-nav.is-stuck .section-nav-image {
+            opacity: 1;
+        }
+
+        .section-nav-content {
+            position: relative;
+            width: max-content;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .section-nav-image {
+            position: absolute;
+            right: calc(100% + 12px);
+            top: 0;
+            height: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            border-radius: 8px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .section-nav+.section {
+            margin-top: 4px;
+        }
+
+        .section-nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 20px;
+        }
+
+        .section-nav-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+            text-underline-offset: 3px;
+        }
+
+        .section-nav-link:focus-visible {
+            outline: 3px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        .section-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.75rem;
+            gap: 8px;
+            margin-top: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .section-contact-icon {
+            color: var(--accent-2);
+            flex-shrink: 0;
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        .section-contact>a {
+            transform: translateY(-3px);
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .section-contact-reveal {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border: 0;
+            padding: 0;
+            background: none;
+            cursor: pointer;
+        }
+
+        .section-contact-reveal:focus-visible {
+            outline: 3px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        .section h2 {
+            margin: 0;
+            font-size: clamp(1.35rem, 3.7vw, 1.8rem);
+        }
+
+        .section-disclosure>summary {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            border-bottom: 3px solid #a8c7b5;
+            padding-bottom: 6px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .section-disclosure>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .section-disclosure>summary::before {
+            content: "";
+            color: var(--accent-2);
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            margin: 0 4px;
+            border-right: 4px solid currentColor;
+            border-bottom: 4px solid currentColor;
+            transform: rotate(-45deg);
+        }
+
+        .section-disclosure>summary[aria-expanded="true"]::before {
+            transform: translateY(-4px) rotate(45deg);
+        }
+
+        .section-disclosure>summary:focus-visible {
+            outline: 3px solid var(--accent-2);
+            outline-offset: 4px;
+        }
+
+        .site-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .site {
+            --site-padding: 14px;
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            padding: var(--site-padding);
+        }
+
+        .site-highlight,
+        .offer.offer-highlight {
+            border-color: #e58b50;
+            box-shadow: var(--shadow), 0 0 8px #f2c1a8;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            .scroll-timeline-tick::before,
+            .scroll-timeline-label {
+                transition: opacity 150ms ease;
+            }
+
+            .scroll-timeline-tick:not(.scroll-timeline-section) .scroll-timeline-label {
+                transition: opacity 150ms ease, font-size 120ms ease;
+            }
+
+            .scroll-timeline-description {
+                transition: max-width 240ms ease, opacity 180ms ease;
+            }
+
+            .section-nav::before,
+            .section-nav-image {
+                transition: opacity 200ms ease;
+            }
+
+            .section-disclosure>summary::before {
+                transition: transform 240ms ease;
+            }
+
+            .site-highlight,
+            .offer.offer-highlight {
+                animation: offer-glow 3s ease-in-out infinite;
+            }
+        }
+
+        @keyframes offer-glow {
+
+            0%,
+            100% {
+                box-shadow: var(--shadow), 0 0 5px #f2c1a8;
+            }
+
+            50% {
+                box-shadow: var(--shadow), 0 0 18px #e58b50;
+            }
+        }
+
+        .site-title {
+            margin: calc(0px - var(--site-padding)) calc(0px - var(--site-padding)) 12px;
+            font-size: 1.24rem;
+            font-weight: 800;
+            color: #0f4f65;
+            background: #e7f2f8;
+            border-bottom: 1px solid #c6dde8;
+            border-radius: 13px 13px 0 0;
+            padding: 10px var(--site-padding);
+        }
+
+        .site-title a {
+            display: block;
+            color: inherit;
+        }
+
+        .site>.site-title:only-child {
+            margin-bottom: calc(0px - var(--site-padding));
+            border-bottom: 0;
+            border-radius: 13px;
+        }
+
+        .portal-offers {
+            margin-left: 12px;
+            padding-left: 12px;
+        }
+
+        .offers {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .offer {
+            border-top: 1px dashed #d9e1d7;
+            padding-top: 10px;
+        }
+
+        .offer:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .offer.offer-highlight {
+            border: 1px solid #e58b50;
+            border-radius: 14px;
+            padding: 10px;
+        }
+
+        .offer-topline {
+            font-size: 1rem;
+        }
+
+        .offer-links-trigger {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: #0a4d72;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .offer-links-trigger:hover,
+        .offer-links-trigger:focus-visible {
+            color: var(--link-hover);
+        }
+
+        .offer-links-trigger:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        .amount {
+            font-weight: 800;
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
+        .name {
+            font-weight: 700;
+        }
+
+        .requirement {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-style: italic;
+        }
+
+        .instructions-list {
+            margin: 4px 0 0;
+            padding-left: 20px;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .instructions-sublist {
+            margin: 4px 0 4px;
+            padding-left: 18px;
+            list-style: disc;
+        }
+
+        details.offer-block {
+            margin-top: 6px;
+            border: 1px solid #ecd7a8;
+            border-radius: 8px;
+            background: #fdf7e8;
+            padding: 6px 10px;
+        }
+
+        details.offer-block>summary {
+            cursor: pointer;
+            font-weight: 700;
+            color: #8a5a00;
+        }
+
+        details.offer-block[open]>summary {
+            margin-bottom: 4px;
+        }
+
+        .links {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .links-label {
+            font-size: 0.87rem;
+            font-weight: 700;
+            color: var(--muted);
+            margin-right: 2px;
+        }
+
+        .chip {
+            display: inline-block;
+            border: 1px solid #b6d2c3;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.87rem;
+            text-decoration: none;
+            color: #154f3a;
+            background: #f3fbf6;
+        }
+
+        .tag {
+            margin-left: 8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            vertical-align: middle;
+        }
+
+        .tag.easy {
+            background: #e8f8e8;
+            color: var(--easy);
+            border: 1px solid #bde6bd;
+        }
+
+        .tag.moderate {
+            background: #fff6e5;
+            color: var(--moderate);
+            border: 1px solid #efd7a4;
+        }
+
+        .tag.churnable {
+            background: #fff0e8;
+            color: #a43d14;
+            border: 1px solid #f2c1a8;
+        }
+
+        .bank-info {
+            float: right;
+            display: inline-flex;
+            gap: 5px;
+            margin: 3px 0 4px 10px;
+            color: var(--accent-2);
+        }
+
+        .bank-icon {
+            position: relative;
+            display: inline-flex;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* Fade the glyph, not the element, so its tooltip stays fully visible. */
+        .bank-icon.is-off svg {
+            opacity: 0.22;
+        }
+
+        .bank-icon-mark {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .bank-icon svg,
+        .bank-filter-toggle svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .bank-icon:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        .bank-filter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin: -2px 0 12px;
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .bank-filter-label {
+            font-weight: 700;
+            margin-right: 2px;
+        }
+
+        .bank-filter-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .bank-filter-toggle[aria-pressed="true"] {
+            border-color: var(--accent-2);
+            background: #e7f2f8;
+            color: var(--accent-2);
+        }
+
+        .bank-filter-region {
+            height: 30px;
+            padding: 0 6px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--muted);
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .bank-filter-region.is-active {
+            border-color: var(--accent-2);
+            background: #e7f2f8;
+            color: var(--accent-2);
+        }
+
+        .bank-filter-toggle:focus-visible,
+        .bank-filter-region:focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        /* Lightweight tooltip; offer icons also toggle it on tap (see the bank icon click handler). */
+        .has-tip::after {
+            content: attr(data-tip);
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            z-index: 30;
+            width: max-content;
+            max-width: 220px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: var(--ink);
+            color: #fff;
+            font-size: 0.78rem;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 1.3;
+            white-space: normal;
+            text-align: left;
+            pointer-events: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .bank-filter .has-tip::after {
+            left: 0;
+            right: auto;
+        }
+
+        .has-tip:hover::after,
+        .has-tip:focus-visible::after,
+        .bank-icon.is-tip-open::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .site-filtered-out {
+            opacity: 0.45;
+            filter: grayscale(1);
+        }
+
+        .site-filtered-out:hover,
+        .site-filtered-out:focus-within {
+            opacity: 0.8;
+        }
+
+        .scroll-timeline-tick.is-filtered-out {
+            opacity: 0.35;
+        }
+
+        .note {
+            margin: 6px 0 0;
+            font-size: 0.9rem;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        /* Collapses with the title's 12px bottom margin to leave a 6px gap. */
+        .site-title+.note {
+            margin-top: -6px;
+        }
+
+        .note+.offers {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #d9e1d7;
+        }
+
+        .inline-warning {
+            color: #c2410c;
+        }
+
+        .reveal-email {
+            background: none;
+            border: 1px dashed #0a4d72;
+            border-radius: 4px;
+            padding: 1px 6px;
+            color: #0a4d72;
+            cursor: pointer;
+            font-size: inherit;
+            font-family: inherit;
+            font-style: inherit;
+        }
+
+        .reveal-email:hover {
+            color: var(--link-hover);
+            border-color: currentColor;
+        }
+
+        .copy-code {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35em;
+            height: auto;
+            margin: -4px 0.12em;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: #fff;
+            color: var(--accent-2);
+            cursor: pointer;
+            font: inherit;
+            font-style: normal;
+            line-height: 1;
+            vertical-align: -0.12em;
+            position: relative;
+            top: -4px;
+        }
+
+        .copy-code:hover {
+            border-color: var(--accent-2);
+            background: #f2f8f6;
+        }
+
+        .copy-code:focus-visible {
+            outline: 3px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        .copy-code-label {
+            color: var(--ink);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.95em;
+            letter-spacing: 0.03em;
+            text-align: center;
+            position: relative;
+            top: 1px;
+            transition: opacity 180ms ease;
+            user-select: text;
+        }
+
+        .copy-code-label.is-fading {
+            opacity: 0;
+        }
+
+        .copy-code.is-copied {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .copy-code-icon {
+            width: 1em;
+            height: 1em;
+            flex-shrink: 0;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.75;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .message {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: #fff;
+            color: var(--muted);
+        }
+
+        a {
+            color: #0a4d72;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        a:not(.scroll-timeline-tick):hover,
+        a:not(.scroll-timeline-tick):focus-visible {
+            color: var(--link-hover);
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        a.offer-link,
+        a.offer-link:hover,
+        a.offer-link:focus-visible {
+            text-decoration: none;
+        }
+
+        .offer-link .amount,
+        .offer-link .name,
+        .offer-link .name-suffix {
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+
+        .section-contact-reveal:hover .section-contact-icon,
+        .section-contact-reveal:focus-visible .section-contact-icon {
+            color: var(--link-hover);
+        }
+
+        a:not(.scroll-timeline-tick):focus-visible {
+            outline: 2px solid var(--accent-2);
+            outline-offset: 2px;
+        }
+
+        @keyframes rise-in {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 1349.98px) {
+            .scroll-timeline {
+                display: none;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .section-nav-image {
+                display: none;
+            }
+
+            .site {
+                --site-padding: 12px;
+            }
+
+            .portal-offers {
+                margin-left: 8px;
+                padding-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page" data-timeline-full-row-hover="true" data-timeline-min-font="80">
+        <section class="hero">
+            <div class="hero-image-wrap" id="hero-image-wrap">
+                <img class="hero-image" src="snufking.jpg" alt="Snufking" onerror="document.getElementById('hero-image-wrap').style.display='none'">
+            </div>
+        </section>
+    <div class="section-nav-sentinel" aria-hidden="true"></div><nav class="section-nav" aria-label="Offer sections"><div class="section-nav-content"><img class="section-nav-image" src="snufking.jpg" alt="" onerror="this.hidden=true"><div class="section-nav-links"><a class="section-nav-link" target="_self" rel="noopener noreferrer" href="#section-bank-offers">Bank Offers</a><a class="section-nav-link" target="_self" rel="noopener noreferrer" href="#section-cashback-portals">Cashback Portals</a><a class="section-nav-link" target="_self" rel="noopener noreferrer" href="#section-investing-offers">Investing Offers</a></div><div class="section-contact"><button class="section-contact-reveal" type="button" aria-label="Show email address" data-email="c29tZWd1eXJlZkBhdG9taWNtYWlsLmlv" data-gc-reveal="navigation-email-reveal-default"><svg class="section-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></button></div></div></nav><section class="section" id="section-charities" aria-labelledby="section-title-0"><details class="section-disclosure" open=""><summary aria-expanded="true"><h2 id="section-title-0">Charities</h2></summary><div class="site-grid"><article class="site" data-site-order="0"><ul class="offers"><li class="offer" data-scroll-anchor="offer-cure-alzheimers-fund" data-scroll-title="Cure Alzheimer's Fund (The Official DoC Charity)" data-scroll-amount="(good karma)" data-hide-timeline-amount="true" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://give.curealz.org/team/821348" data-gc="cure-alzheimers-fund-offer-give-curealz-org"><span class="amount">(good karma)</span><span class="name">Cure Alzheimer's Fund (The Official DoC Charity)</span></a></div><div class="requirement"><em>Requirement: Donate any amount</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://www.doctorofcredit.com/announcing-our-first-charity-partner-cure-alzheimers-fund/" data-gc="cure-alzheimers-fund-platform-more-info-doctorofcredit">More Info</a></div></li></ul></article></div></details></section><section class="section" id="section-limited-time" aria-labelledby="section-title-1"><details class="section-disclosure" open=""><summary aria-expanded="true"><h2 id="section-title-1">Limited Time</h2></summary><div class="site-grid"><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:250,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="0"><ul class="offers"><li class="offer" data-scroll-anchor="offer-limited-sharonview-fcu" data-scroll-title="Sharonview Federal Credit Union" data-scroll-amount="$200" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip" data-tip="Allows credit card funding (up to $250)" role="img" aria-label="Allows credit card funding (up to $250)" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://apply.sharonview.org/account-opening" data-gc="limited-sharonview-fcu-offer-apply-sharonview-org"><span class="amount">$200</span><span class="name">Sharonview Federal Credit Union</span><span class="name-suffix"> (Nationwide)</span></a></div><div class="requirement"><em>Requirements:</em><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>Use a referral code. Mine is <button class="copy-code" type="button" aria-label="Copy referral code BE-0139127" data-code="BE-0139127" data-copied-text="Thank You!" data-gc-copy="limited-sharonview-fcu-requirements-copy-BE-0139127"><code class="copy-code-label">BE-0139127</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>.</li><li>Fund a membership share (savings) and checking account within 7 days of account opening.</li><li>Receive at least $1,000 in aggregate direct deposits within 60 days of account opening.</li><li>Have at least 15 posted debit card point-of-sale or online purchases within 60 days of account opening.</li></ul></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>(Recommended) <a target="_blank" rel="noopener noreferrer" href="https://carolinaconsumercouncil.org/" data-gc="limited-sharonview-fcu-instructions-carolinaconsumercouncil-org">Join the CCC/ACC</a> (redirects to the American Consumer Council) to meet elgibility requirements. Ideally join before applying and enter promo code <button class="copy-code" type="button" aria-label="Copy referral code SFCU" data-code="SFCU" data-copied-text="COPIED" data-gc-copy="limited-sharonview-fcu-instructions-copy-SFCU"><code class="copy-code-label">SFCU</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button> at checkout to make it free. Sharonview doesn't seem to verify membership with CC/ACC, and you can join after applying, but it is best to join beforehand.  You will receive an email confirmation.</li><li>Start your application at the <a target="_blank" rel="noopener noreferrer" href="https://apply.sharonview.org/account-opening" data-gc="limited-sharonview-fcu-instructions-apply-sharonview-org">account opening page</a>. Don't use a VPN, since it may flag your application for fraud risk.</li><li>When asked for eligibility, choose the <strong>Carolina Consumer Council</strong>. Anyone can join through it, so your state doesn't matter. See the <a target="_blank" rel="noopener noreferrer" href="https://www.sharonview.org/resources/join-us/eligibility" data-gc="limited-sharonview-fcu-instructions-sharonview-org">eligibility page</a>.</li><li>Select and add Essential Checking (no monthly fees).  There should be two accounts (share and checking) listed when you apply.</li><li>Enter the referral code on the last page of the application, before funding. Before clicking <u>Agree and Proceed</u>, expand <u>Account Promotions</u> &gt; <u>Promotional/Referral Codes</u>, enter <button class="copy-code" type="button" aria-label="Copy referral code BE-0139127" data-code="BE-0139127" data-copied-text="Thank You!" data-gc-copy="limited-sharonview-fcu-instructions-copy-BE-0139127"><code class="copy-code-label">BE-0139127</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button> in the referral code field (leave the promotion code field blank), and apply it. Back on the main application <strong>you should see a green "1 CODE APPLIED" box</strong>.</li><li>Fund the membership share ($5 minimum) and checking account ($25 minimum). Debit or credit card funding is limited to $250 per application (Funding with my US Bank Triple Cash credit card coded as a purchase).</li><li>Within 60 days, receive $1,000+ in direct deposits (funding doesn't count) and make 15 debit card purchases (online or POS).</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>No Chex, no EWS, and no credit check.</li><li>Expect instant approval or a decision within the next business day. If you don't receive the "Congratulations" email by then, reapply after 1 business day.  Calling won't help much.</li><li>The first $100 bonus is for opening and funding the accounts; the second $100 is for the direct deposit and debit purchases.</li><li>Bonuses are deposited within 60 days after completing all qualifying requirements, but some are experiencing much faster deposits.</li><li>The terms say the accounts must stay in good standing for 120 days (not sure if or how it is enforced), and there is a $5 fee if you close within 90 days.</li><li>Official terms: <a target="_blank" rel="noopener noreferrer" href="https://www.sharonview.org/refer" data-gc="limited-sharonview-fcu-important-notes-sharonview-org">sharonview.org/refer</a></li></ul></details></li></ul></article><article class="site" data-site-order="1"><ul class="offers"><li class="offer" data-scroll-anchor="offer-limited-topcashback-quickbooks" data-scroll-title="QuickBooks" data-scroll-amount="$52" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername/quickbooks" data-gc="limited-topcashback-quickbooks-offer-topcashback"><span class="amount">$52</span><span class="name">QuickBooks</span></a></div><div class="requirement"><em>Requirement: Make a subscription purchase ($19 for QuickBooks Online Simple Start).</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Click through the <a target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername/quickbooks" data-gc="limited-topcashback-quickbooks-instructions-topcashback">TopCashBack offer</a>.</li><li>Subscribe to the Simple Start plan for <strong>$19/month</strong>. Do not choose the free trial.<ul class="instructions-sublist"><li>Do not choose a Payroll plan.</li><li>You can pay with a <a target="_blank" rel="noopener noreferrer" href="https://app.privacy.com/join/K9R85" data-gc="limited-topcashback-quickbooks-instructions-app-privacy">Privacy.com</a> card with a total spend limit of $21, which should prevent any unexpected charges. The limit has to be high enough to include sales tax.</li></ul></li><li>Cancel the subscription's auto-renewal before the first month ends from the <a target="_blank" rel="noopener noreferrer" href="https://accounts.intuit.com/app/account-manager/productsBilling" data-gc="limited-topcashback-quickbooks-instructions-accounts-intuit">Products &amp; Billing page</a>. You can cancel before the offer tracks.</li><li>The offer may track on TopCashBack for <strong>$6.60</strong> the same day (but this will probably fall off), then a couple of days later it tracks for the full <strong>$70.70</strong> , making it a profit of approximately <strong>$52</strong>.</li></ol></details></li></ul></article><article class="site" data-site-order="2"><ul class="offers"><li class="offer" data-scroll-anchor="offer-limited-public-brokerage" data-scroll-title="Public Brokerage" data-scroll-amount="$100" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://public.com/user-referral?referrer=Joshua48361" data-gc="limited-public-brokerage-offer-public"><span class="amount">$100</span><span class="name">Public Brokerage</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Deposit $1,000+</em></div><details class="offer-block" open="" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up with the referral <a target="_blank" rel="noopener noreferrer" href="https://public.com/user-referral?referrer=Joshua48361" data-gc="limited-public-brokerage-instructions-public-user-referral">link</a>.</li><li>Initiate your first deposit of $1,000 or more.</li><li>Go to the <a target="_blank" rel="noopener noreferrer" href="https://public.com/settings/v2/rewards" data-gc="limited-public-brokerage-instructions-public-settings">Rewards page</a> (may need to click the small x in top right) and manually enter the promo code <button class="copy-code" type="button" aria-label="Copy referral code Joshua48361" data-code="Joshua48361" data-copied-text="Thank You!" data-gc-copy="limited-public-brokerage-instructions-copy-Joshua48361"><code class="copy-code-label">Joshua48361</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button> to receive the bonus right away.</li><li>Choose which stock/ETF you want the bonus in (I chose VOO).</li><li>Withdraw the original deposit anytime after it settles (but may be wise to wait a couple weeks to not set off any flags).</li><li>Wait 12 months before withdrawing the bonus.</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>You can sell the bonus stock/ETF and buy something else, such as SGOV, which is generally more stable than stocks. The bonus must still remain in the account for 12 months before withdrawal.</li></ul></details></li></ul></article><article class="site" data-site-order="3"><ul class="offers"><li class="offer" data-scroll-anchor="offer-limited-capital-one-shopping" data-scroll-title="Capital One Shopping (New User)" data-scroll-amount="$80" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96" data-gc="limited-capital-one-shopping-offer-capitaloneshopping"><span class="amount">$80</span><span class="name">Capital One Shopping (New User)</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Install the extension and make a $10 purchase.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up using the <a target="_blank" rel="noopener noreferrer" href="https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96" data-gc="limited-capital-one-shopping-instructions-capitaloneshopping">referral link</a>.</li><li>Install the browser extension on desktop or the Capital One Shopping app on mobile within 7 days of creating your account.</li><li>Keep the extension or app installed for at least 90 days.</li><li>Make one or more qualifying purchases totaling at least $10 within 30 days of creating your account.</li></ol></details></li></ul></article></div></details></section><section class="section" id="section-bank-offers" aria-labelledby="section-title-2"><details class="section-disclosure" open=""><summary aria-expanded="true"><h2 id="section-title-2">Bank Offers</h2></summary><div class="bank-filter" role="group" aria-label="Filter offers"><span class="bank-filter-label">Filter:</span><button class="bank-filter-toggle has-tip" type="button" data-tip="Hide offers that pull ChexSystems" data-filter-key="chex" aria-label="Hide offers that pull ChexSystems" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></button><button class="bank-filter-toggle has-tip" type="button" data-tip="Hide offers that pull EWS" data-filter-key="ews" aria-label="Hide offers that pull EWS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></button><button class="bank-filter-toggle has-tip" type="button" data-tip="Hide offers with a hard credit pull" data-filter-key="hardPull" aria-label="Hide offers with a hard credit pull" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></button><button class="bank-filter-toggle has-tip" type="button" data-tip="Only show offers that allow credit card funding" data-filter-key="ccFunding" aria-label="Only show offers that allow credit card funding" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></button><select class="bank-filter-region" aria-label="Region"><option value="">All regions</option><option value="nationwide">Nationwide</option><option value="AL">AL</option><option value="AK">AK</option><option value="AZ">AZ</option><option value="AR">AR</option><option value="CA">CA</option><option value="CO">CO</option><option value="CT">CT</option><option value="DE">DE</option><option value="DC">DC</option><option value="FL">FL</option><option value="GA">GA</option><option value="HI">HI</option><option value="ID">ID</option><option value="IL">IL</option><option value="IN">IN</option><option value="IA">IA</option><option value="KS">KS</option><option value="KY">KY</option><option value="LA">LA</option><option value="ME">ME</option><option value="MD">MD</option><option value="MA">MA</option><option value="MI">MI</option><option value="MN">MN</option><option value="MS">MS</option><option value="MO">MO</option><option value="MT">MT</option><option value="NE">NE</option><option value="NV">NV</option><option value="NH">NH</option><option value="NJ">NJ</option><option value="NM">NM</option><option value="NY">NY</option><option value="NC">NC</option><option value="ND">ND</option><option value="OH">OH</option><option value="OK">OK</option><option value="OR">OR</option><option value="PA">PA</option><option value="RI">RI</option><option value="SC">SC</option><option value="SD">SD</option><option value="TN">TN</option><option value="TX">TX</option><option value="UT">UT</option><option value="VT">VT</option><option value="VA">VA</option><option value="WA">WA</option><option value="WV">WV</option><option value="WI">WI</option><option value="WY">WY</option></select></div><div class="site-grid"><article class="site site-highlight" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="0"><ul class="offers"><li class="offer" data-scroll-anchor="offer-chime-bonus-stack" data-scroll-title="Chime" data-scroll-amount="$300 + $417" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false" id="chime-bonus-stack"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><span class="amount">$300 + $417</span><span class="name">Chime</span><span class="tag churnable">🔥 CHURNABLE 🔥</span></div><div class="requirement"><em>Requirement: $500+ direct deposit and debit card activation</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Stack Instructions</summary><ol class="instructions-list"><li><strong class="inline-warning">Stack no longer works with the promo code. Referral and portal only. (updated stack instructions coming soon)</strong><br><strong>Stack Overview</strong>: Referral ($100) + Promo Code ($200) + Cashback Portal ($100-$400) = $400-$700 bonus (per churn)</li><li>Open my <a target="_blank" rel="noopener noreferrer" href="https://www.chime.com/r/terrellwhite/?c=s" data-gc="chime-bonus-stack-stack-instructions-chime">Chime referral link</a> in one tab and leave it open without signing up.<ul class="instructions-sublist"><li><small>Chrome Incognito is recommended. On a desktop or laptop, you may need to verify your identity with a webcam, so make sure you it works well beforehand or follow this entire process on a mobile device.</small></li></ul></li><li>In a new tab (in the same browser window), activate your chosen cashback offer below and signup through the Chime page it opens:<ul class="instructions-sublist"><li>Offer Wall Portals<ul class="instructions-sublist"><li><a target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref" data-gc="chime-bonus-stack-stack-instructions-cashinstyle-walls-offers-43788477"><strong>CashInStyle</strong></a>: <a target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref" data-gc="chime-bonus-stack-stack-instructions-cashinstyle-walls-offers-43788477">RevU ($469)</a>, <a target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/45122144/chime?ref=someguyref" data-gc="chime-bonus-stack-stack-instructions-cashinstyle-walls-offers-45122144">AdscendMedia ($308)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=RevU__60217&amp;aff=someguy" data-gc="chime-bonus-stack-stack-instructions-gemsloot"><strong>GemsLoot</strong></a>: <a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=RevU__60217&amp;aff=someguy" data-gc="chime-bonus-stack-stack-instructions-gemsloot">RevU ($350)</a>, <a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=BitLabs__671773&amp;aff=someguy" data-gc="chime-bonus-stack-stack-instructions-gemsloot">BitLabs ($227)</a>, <a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=WaxRewards__37-4386&amp;aff=someguy" data-gc="chime-bonus-stack-stack-instructions-gemsloot">WaxRewards ($145)</a>, <a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=PixyLabs__44622&amp;aff=someguy" data-gc="chime-bonus-stack-stack-instructions-gemsloot">PixyLabs ($135)</a>, <a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=Lootably__31-679290&amp;aff=someguy" data-gc="chime-bonus-stack-stack-instructions-gemsloot">Lootably ($90)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="chime-bonus-stack-stack-instructions-earnlab"><strong>EarnLab</strong></a>: <a target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="chime-bonus-stack-stack-instructions-earnlab">RevU ($407)</a>, <a target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="chime-bonus-stack-stack-instructions-earnlab">EdgeCash ($281)</a>, <a target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="chime-bonus-stack-stack-instructions-earnlab">Lootably ($113)</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="chime-bonus-stack-stack-instructions-earnopolis"><strong>Earnopolis</strong></a>: <a target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="chime-bonus-stack-stack-instructions-earnopolis">RevU ($317)</a>, <a target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="chime-bonus-stack-stack-instructions-earnopolis">AdscendMedia ($263)</a>, <a target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="chime-bonus-stack-stack-instructions-earnopolis">EdgeCash ($244)</a>, <a target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="chime-bonus-stack-stack-instructions-earnopolis">PrimeEarn ($111)</a></li><li><small>*Recommended: Don't repeat offers through the same offer wall (ie. RevU, PrimeEarn) across portals; doing so may risk denied payment or account closure. Possibly using unique email addressess when signing up for each portal may circumvent that restriction (attempt at your risk). Some portals offer multiple offer walls, so plan accordingly. Doing multiple Chime offers within the same portal may not be allowed either (attempt at your risk).</small></li></ul></li><li><a target="_blank" rel="noopener noreferrer" href="https://app.kashkick.com/?offer-id=rDXOWNpqI0qs&amp;ref=NtGaBW3hSh3A" data-gc="chime-bonus-stack-stack-instructions-app-kashkick">KashKick - $260</a></li><li>Prodege Portals<ul class="instructions-sublist"><li><a target="_blank" rel="noopener noreferrer" href="https://www.inboxdollars.com/?rb=4ERIESb2eX5aWUPJ&amp;rp=1" data-gc="chime-bonus-stack-stack-instructions-inboxdollars">InboxDollars - $210</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.mypoints.com/?rb=j9ngKDnBZQ9EvRvE&amp;rp=1" data-gc="chime-bonus-stack-stack-instructions-mypoints">MyPoints - $180</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.upromise.com/?rb=qKKwI4AtE5fv7W00&amp;rp=1" data-gc="chime-bonus-stack-stack-instructions-upromise">Upromise - $146</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.swagbucks.com/profile/r_ldUsHQWKBQeVjffj?rp=1" data-gc="chime-bonus-stack-stack-instructions-swagbucks">Swagbucks - $140</a></li><li><small>*Use a unique email for each of these Prodege portals.</small></li></ul></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername/chime-us/" data-gc="chime-bonus-stack-stack-instructions-topcashback">TopCashBack - $100</a></li><li><a target="_blank" rel="noopener noreferrer" href="https://www.activejunky.com/invite/1961483" data-gc="chime-bonus-stack-stack-instructions-activejunky">ActiveJunky - $200</a></li></ul></li><li>After entering your email on the cashback offer signup page, check that the referral bonus is shown. This confirms the referral was applied.</li><li>During signup, select <u>"postal mail"</u> when asked how you heard about Chime, and enter promo code <strong>PAID200</strong>.</li><li>Receving a direct deposit of $500+ within 30 days instantly triggers the PAID200 bonus ($200) and satisfies part of the referral requirements.</li><li>Activate your physical Chime debit card within 14 days of the qualifying deposit to trigger the referral bonus ($100).</li><li>Should see the cashback offer tracking in your portal a couple days after signing up or after the direct deposit lands. Confirm there are not additional requirements for the specific cashback offer.</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Churning Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>I generally keep the account open until I cash out the portal rewards, but some have reported success closing the Chime account as soon as the portal tracks.</li><li>After closing a Chime account, wait at least four weeks before opening a new account and use a different email address with a different cashback portal.</li><li>Referral and PAID200 bonus can be churned each time ($300).</li></ul></details></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="1"><ul class="offers"><li class="offer" data-scroll-anchor="offer-rho-business" data-scroll-title="Rho (Business)" data-scroll-amount="$500/$1000" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><span class="amount">$500/$1000</span><span class="name">Rho (Business)</span></div><div class="requirement"><em>Requirement: Maintain $20k/$100k average balance for 30 days within 90 days.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Request a referral by emailing <button class="reveal-email" type="button" data-email="c29tZWd1eXJlZkBhdG9taWNtYWlsLmlv" data-gc-reveal="rho-business-instructions-email-reveal-default">show email</button> your first name and business email address.</li><li>Receive your invite email from Rho (usually within a couple hours).</li><li>After signing up, deposit $20k (for the $500 bonus) or $100k (for the $1000 bonus) and keep that average balance for at least 30 days.</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>LLCs and corporations only</li><li>No Fees</li><li>Official terms: <a target="_blank" rel="noopener noreferrer" href="https://www.rho.co/referral-program-terms-conditions" data-gc="rho-business-important-notes-rho-co">rho.co/referral-program-terms-conditions</a></li></ul></details></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="2"><ul class="offers"><li class="offer" data-scroll-anchor="offer-brex-business" data-scroll-title="Brex (Business)" data-scroll-amount="$500/$1000" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://www.brex.com/signup?rc=Gq8GBCh" data-gc="brex-business-offer-brex"><span class="amount">$500/$1000</span><span class="name">Brex (Business)</span></a></div><div class="requirement"><em>Requirements:</em><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>$500: Spend $5000 in first 30 days.</li><li>$1000: Spend $5000 in first 30 days AND make two successful payroll transactions and two ACH payments within the first three months.</li></ul></div><div class="requirement"><em>Official Terms: <a target="_blank" rel="noopener noreferrer" href="https://www.brex.com/legal/brex-referrals-program" data-gc="brex-business-terms-brex">Link</a></em></div></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:250,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="3"><ul class="offers"><li class="offer" data-scroll-anchor="offer-sharonview-fcu" data-scroll-title="Sharonview Federal Credit Union" data-scroll-amount="$200" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip" data-tip="Allows credit card funding (up to $250)" role="img" aria-label="Allows credit card funding (up to $250)" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://apply.sharonview.org/account-opening" data-gc="sharonview-fcu-offer-apply-sharonview-org"><span class="amount">$200</span><span class="name">Sharonview Federal Credit Union</span><span class="name-suffix"> (Nationwide)</span></a></div><div class="requirement"><em>Requirements:</em><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>Use a referral code. Mine is <button class="copy-code" type="button" aria-label="Copy referral code BE-0139127" data-code="BE-0139127" data-copied-text="Thank You!" data-gc-copy="sharonview-fcu-requirements-copy-BE-0139127"><code class="copy-code-label">BE-0139127</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>.</li><li>Fund a membership share (savings) and checking account within 7 days of account opening.</li><li>Receive at least $1,000 in aggregate direct deposits within 60 days of account opening.</li><li>Have at least 15 posted debit card point-of-sale or online purchases within 60 days of account opening.</li></ul></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>(Recommended) <a target="_blank" rel="noopener noreferrer" href="https://carolinaconsumercouncil.org/" data-gc="sharonview-fcu-instructions-carolinaconsumercouncil-org">Join the CCC/ACC</a> (redirects to the American Consumer Council) to meet elgibility requirements. Ideally join before applying and enter promo code <button class="copy-code" type="button" aria-label="Copy referral code SFCU" data-code="SFCU" data-copied-text="COPIED" data-gc-copy="sharonview-fcu-instructions-copy-SFCU"><code class="copy-code-label">SFCU</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button> at checkout to make it free. Sharonview doesn't seem to verify membership with CC/ACC, and you can join after applying, but it is best to join beforehand.  You will receive an email confirmation.</li><li>Start your application at the <a target="_blank" rel="noopener noreferrer" href="https://apply.sharonview.org/account-opening" data-gc="sharonview-fcu-instructions-apply-sharonview-org">account opening page</a>. Don't use a VPN, since it may flag your application for fraud risk.</li><li>When asked for eligibility, choose the <strong>Carolina Consumer Council</strong>. Anyone can join through it, so your state doesn't matter. See the <a target="_blank" rel="noopener noreferrer" href="https://www.sharonview.org/resources/join-us/eligibility" data-gc="sharonview-fcu-instructions-sharonview-org">eligibility page</a>.</li><li>Select and add Essential Checking (no monthly fees).  There should be two accounts (share and checking) listed when you apply.</li><li>Enter the referral code on the last page of the application, before funding. Before clicking <u>Agree and Proceed</u>, expand <u>Account Promotions</u> &gt; <u>Promotional/Referral Codes</u>, enter <button class="copy-code" type="button" aria-label="Copy referral code BE-0139127" data-code="BE-0139127" data-copied-text="Thank You!" data-gc-copy="sharonview-fcu-instructions-copy-BE-0139127"><code class="copy-code-label">BE-0139127</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button> in the referral code field (leave the promotion code field blank), and apply it. Back on the main application <strong>you should see a green "1 CODE APPLIED" box</strong>.</li><li>Fund the membership share ($5 minimum) and checking account ($25 minimum). Debit or credit card funding is limited to $250 per application (Funding with my US Bank Triple Cash credit card coded as a purchase).</li><li>Within 60 days, receive $1,000+ in direct deposits (funding doesn't count) and make 15 debit card purchases (online or POS).</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>No Chex, no EWS, and no credit check.</li><li>Expect instant approval or a decision within the next business day. If you don't receive the "Congratulations" email by then, reapply after 1 business day.  Calling won't help much.</li><li>The first $100 bonus is for opening and funding the accounts; the second $100 is for the direct deposit and debit purchases.</li><li>Bonuses are deposited within 60 days after completing all qualifying requirements, but some are experiencing much faster deposits.</li><li>The terms say the accounts must stay in good standing for 120 days (not sure if or how it is enforced), and there is a $5 fee if you close within 90 days.</li><li>Official terms: <a target="_blank" rel="noopener noreferrer" href="https://www.sharonview.org/refer" data-gc="sharonview-fcu-important-notes-sharonview-org">sharonview.org/refer</a></li></ul></details></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="4"><ul class="offers"><li class="offer" data-scroll-anchor="offer-moneylion" data-scroll-title="MoneyLion" data-scroll-amount="$55" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://mlion.us/$Someguyref" data-gc="moneylion-offer-mlion-us"><span class="amount">$55</span><span class="name">MoneyLion</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Use referral code <button class="copy-code" type="button" aria-label="Copy referral code $SOMEGUYREF" data-code="$SOMEGUYREF" data-copied-text="Thank You!" data-gc-copy="moneylion-requirements-copy-%24SOMEGUYREF"><code class="copy-code-label">$SOMEGUYREF</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>. Receive two direct deposits of at least $100 each within 60 days of signup.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up in a browser using the <a target="_blank" rel="noopener noreferrer" href="https://accounts.moneylion.com/signup" data-gc="moneylion-instructions-accounts-moneylion">MoneyLion signup page</a>, or on mobile via the app using the <a target="_blank" rel="noopener noreferrer" href="https://mlion.us/$Someguyref" data-gc="moneylion-instructions-mlion-us">prefilled referral link</a>. If the referral code is not prefilled, enter <button class="copy-code" type="button" aria-label="Copy referral code $SOMEGUYREF" data-code="$SOMEGUYREF" data-copied-text="Thank You!" data-gc-copy="moneylion-instructions-copy-%24SOMEGUYREF"><code class="copy-code-label">$SOMEGUYREF</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>.</li><li>After signing up, look for $5 in your Rewards balance and redeem it to your checking account.</li><li>Receive two direct deposits of at least $100 each within 60 days of signup. One of my deposits triggered the bonus, despite the offer saying it requires two.</li><li>Within a few days, the $50 bonus should appear in your Rewards balance. Redeem it to your checking account, then you can transfer everything out if you'd like.</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>The referral link will not mention the $55, but it is still showing valid in the app and the <a target="_blank" rel="noopener noreferrer" href="https://www.moneylion.com/legal/referrals-terms-and-conditions" data-gc="moneylion-important-notes-moneylion">Terms</a> show no end date for the $55 promotion.</li></ul></details></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="5"><ul class="offers"><li class="offer" data-scroll-anchor="offer-varo" data-scroll-title="Varo" data-scroll-amount="$100" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://www.varomoney.com/r3/?r=Joshua32277" data-gc="varo-offer-varomoney"><span class="amount">$100</span><span class="name">Varo</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: DD $500 within 45 days</em></div></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:&quot;nationwide&quot;}]" data-site-order="6"><ul class="offers"><li class="offer" data-scroll-anchor="offer-onepay" data-scroll-title="OnePay" data-scroll-amount="$50" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide" role="img" aria-label="Nationwide" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://web.onepay.com/wlink/refer-a-friend?product=one_banking&amp;referral_code=Sqfk8SWSG&amp;referrer_campaign_id=campaign.8e50139f-839f-4274-ba41-dd991a0b0eb6" data-gc="onepay-offer-web-onepay"><span class="amount">$50</span><span class="name">OnePay</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: DD $500</em></div></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:true,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:[&quot;AR&quot;,&quot;KS&quot;,&quot;MO&quot;,&quot;OK&quot;,&quot;TN&quot;,&quot;TX&quot;]}]" data-site-order="7"><ul class="offers"><li class="offer" data-scroll-anchor="offer-simmons-bank" data-scroll-title="Simmons Bank" data-scroll-amount="$50/$100" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip" data-tip="Pulls ChexSystems" role="img" aria-label="Pulls ChexSystems" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="Only available in: AR, KS, MO, OK, TN, TX" role="img" aria-label="Only available in: AR, KS, MO, OK, TN, TX" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://io.referlive.com/VqHsSR" data-gc="simmons-bank-offer-io-referlive"><span class="amount">$50/$100</span><span class="name">Simmons Bank</span></a></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">$50 Personal Checking Requirements</summary><ol class="instructions-list"><li>Register with the <a target="_blank" rel="noopener noreferrer" href="https://io.referlive.com/VqHsSR" data-gc="simmons-bank-50-personal-checking-requirements-io-referlive">referral link</a>.</li><li>Open a Personal Checking account (stacks with the official Simmons promotions).</li><li>Post at least 7 debit card transactions (excluding ATM/cash withdrawals) within 30 days of opening.</li><li>Receive at least one ACH deposit of $100 or more within 60 days of opening.</li></ol></details><details class="offer-block" style="border-color: rgb(198, 221, 232); background: rgb(238, 247, 251);"><summary style="color: rgb(18, 103, 130);">$100 Business Checking Requirements </summary><ol class="instructions-list"><li>Register with the <a target="_blank" rel="noopener noreferrer" href="https://io.referlive.com/VqHsSR" data-gc="simmons-bank-100-business-checking-requirements-io-referlive">referral link</a>.</li><li>Open a Business Checking account (stacks with the official Simmons promotions).</li><li>Make at least $2,000 in cumulative deposits within 60 days of opening.</li><li>Post at least 10 transactions within 60 days of opening.</li></ol></details></li></ul></article><article class="site" data-bank-info="[{&quot;chex&quot;:false,&quot;ews&quot;:false,&quot;hardPull&quot;:false,&quot;ccFunding&quot;:false,&quot;region&quot;:{&quot;except&quot;:[&quot;WA&quot;]}}]" data-site-order="8"><ul class="offers"><li class="offer" data-scroll-anchor="offer-spruce-money" data-scroll-title="Spruce Money" data-scroll-amount="$50" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><span class="bank-info"><span class="bank-icon has-tip is-off" data-tip="No ChexSystems pull" role="img" aria-label="No ChexSystems pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h6"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No EWS pull" role="img" aria-label="No EWS pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M12 8v4M12 16h.01"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No hard credit pull" role="img" aria-label="No hard credit pull" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span class="bank-icon has-tip is-off" data-tip="No credit card funding" role="img" aria-label="No credit card funding" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20M6 15h4"></path></svg></span><span class="bank-icon has-tip" data-tip="Nationwide except WA" role="img" aria-label="Nationwide except WA" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span class="bank-icon-mark">*</span></span></span><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://k10iq.app.link/invite/Vvu2Sb04cyOhyeEIVLfPRX7G" data-gc="spruce-money-offer-k10iq-app-link"><span class="amount">$50</span><span class="name">Spruce Money</span></a></div><div class="requirement"><em>Requirements:</em><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>Activate your Spruce debit card.</li><li>Receive at least $200 in qualifying direct deposits within 45 days of signing up.</li><li>Not available to residents of Washington.</li></ul></div></li></ul></article></div></details></section><section class="section" id="section-cashback-portals" aria-labelledby="section-title-3"><details class="section-disclosure" open=""><summary aria-expanded="true"><h2 id="section-title-3">Cashback Portals</h2></summary><div class="site-grid"><article class="site site-portal" data-site-order="0"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96" data-gc="portal-cashback-portals-capital-one-shopping-capitaloneshopping">Capital One Shopping</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-capital-one-shopping-new-user" data-scroll-title="New User Offer" data-scroll-amount="$80" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96" data-gc="capital-one-shopping-new-user-offer-capitaloneshopping"><span class="amount">$80</span><span class="name">New User Offer</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Install the extension and make a $10 purchase.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up using the <a target="_blank" rel="noopener noreferrer" href="https://capitaloneshopping.com/referred?code=b8fe28c1-f7f6-4ffa-8c39-5071e4252d96" data-gc="capital-one-shopping-new-user-instructions-capitaloneshopping">referral link</a>.</li><li>Install the browser extension on desktop or the Capital One Shopping app on mobile within 7 days of creating your account.</li><li>Keep the extension or app installed for at least 90 days.</li><li>Make one or more qualifying purchases totaling at least $10 within 30 days of creating your account.</li></ol></details></li></ul></article><article class="site site-portal" data-site-order="1"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/?ref=someguyref" data-gc="portal-cashback-portals-cashinstyle-cashinstyle">CashInStyle</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-cashinstyle-chime" data-scroll-title="Chime" data-scroll-amount="$469" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref" data-gc="cashinstyle-chime-offer-cashinstyle"><span class="amount">$469</span><span class="name">Chime</span></a></div><div class="requirement"><em>Requirement: Direct Deposit $200</em></div><div class="requirement"><a class="detail-anchor-link" target="_self" rel="noopener noreferrer" href="#chime-bonus-stack">Jump to Chime Bonus Stack Details</a></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43788477/chime-200-direct-deposit?ref=someguyref" data-gc="cashinstyle-chime-platform-revu-469-cashinstyle">RevU ($469)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/45122144/chime?ref=someguyref" data-gc="cashinstyle-chime-platform-adscendmedia-308-cashinstyle">AdscendMedia ($308)</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-sofi-checking" data-scroll-title="SoFi Checking and Savings" data-scroll-amount="$275" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/42648119/sofi-checking-and-savings-register-350-direct-deposit-multi?ref=someguyref" data-gc="cashinstyle-sofi-checking-offer-cashinstyle"><span class="amount">$275</span><span class="name">SoFi Checking and Savings</span></a></div><div class="requirement"><em>Requirement: Make a direct deposit of $350</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/42648119/sofi-checking-and-savings-register-350-direct-deposit-multi?ref=someguyref" data-gc="cashinstyle-sofi-checking-platform-desktop-cashinstyle">Desktop</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-sofi-invest" data-scroll-title="SoFi Invest" data-scroll-amount="$83" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43312681/sofi-active-invest-activate-new-account?ref=someguyref" data-gc="cashinstyle-sofi-invest-offer-cashinstyle"><span class="amount">$83</span><span class="name">SoFi Invest</span></a></div><div class="requirement"><em>Requirement: Deposit $25</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43312681/sofi-active-invest-activate-new-account?ref=someguyref" data-gc="cashinstyle-sofi-invest-platform-desktop-cashinstyle">Desktop</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-webull" data-scroll-title="Webull" data-scroll-amount="$70" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43307701/webull?ref=someguyref" data-gc="cashinstyle-webull-offer-cashinstyle"><span class="amount">$70</span><span class="name">Webull</span></a></div><div class="requirement"><em>Requirement: Sign up, deposit $100 or more, and make a trade</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/43307701/webull?ref=someguyref" data-gc="cashinstyle-webull-platform-all-platforms-cashinstyle">All Platforms</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-farmers-dog" data-scroll-title="The Farmer's Dog" data-scroll-amount="$66" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/40539958?ref=someguyref" data-gc="cashinstyle-farmers-dog-offer-cashinstyle"><span class="amount">$66</span><span class="name">The Farmer's Dog</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Place order, smallest is $17</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/40539958?ref=someguyref" data-gc="cashinstyle-farmers-dog-platform-all-platforms-cashinstyle">All Platforms</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-fanduel" data-scroll-title="FanDuel Sportsbook" data-scroll-amount="$52" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><button class="offer-link offer-links-trigger" type="button" aria-label="Show platform links for FanDuel Sportsbook"><span class="amount">$52</span><span class="name">FanDuel Sportsbook</span></button><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Deposit $10</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/42444716?ref=someguyref" data-gc="cashinstyle-fanduel-platform-android-cashinstyle">Android</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/42444716?ref=someguyref" data-gc="cashinstyle-fanduel-platform-ios-cashinstyle">iOS</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-acorns" data-scroll-title="Acorns" data-scroll-amount="$50" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/36069738/acorns?ref=someguyref" data-gc="cashinstyle-acorns-offer-cashinstyle"><span class="amount">$50</span><span class="name">Acorns</span></a></div><div class="requirement"><em>Requirement: Open a new account and set up a recurring deposit of $5 or more</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/36069738/acorns?ref=someguyref" data-gc="cashinstyle-acorns-platform-all-platforms-cashinstyle">All Platforms</a></div></li><li class="offer" data-scroll-anchor="offer-cashinstyle-uphold" data-scroll-title="Uphold" data-scroll-amount="$22" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/40919974?ref=someguyref" data-gc="cashinstyle-uphold-offer-cashinstyle"><span class="amount">$22</span><span class="name">Uphold</span></a></div><div class="requirement"><em>Requirement: Make first trade</em></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://cashinstyle.com/walls/offers/40919974?ref=someguyref" data-gc="cashinstyle-uphold-platform-desktop-cashinstyle">Desktop</a></div></li></ul></article><article class="site site-portal" data-site-order="2"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://app.kashkick.com?ref=NtGaBW3hSh3A" data-gc="portal-cashback-portals-kashkick-app-kashkick">KashKick</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-kashkick-chime" data-scroll-title="Chime" data-scroll-amount="$260" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://app.kashkick.com/?offer-id=rDXOWNpqI0qs&amp;ref=NtGaBW3hSh3A" data-gc="kashkick-chime-offer-app-kashkick"><span class="amount">$260</span><span class="name">Chime</span></a></div><div class="requirement"><em>Requirement: Receive a $200 direct deposit within 90 days</em></div><div class="requirement"><a class="detail-anchor-link" target="_self" rel="noopener noreferrer" href="#chime-bonus-stack">Jump to Chime Bonus Stack Details</a></div></li><li class="offer" data-scroll-anchor="offer-kashkick-onepay" data-scroll-title="OnePay" data-scroll-amount="$125" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://app.kashkick.com/?offer-id=beqIJNVILqxW&amp;ref=NtGaBW3hSh3A" data-gc="kashkick-onepay-offer-app-kashkick"><span class="amount">$125</span><span class="name">OnePay</span></a></div><div class="requirement"><em>Requirement: Receive a $500 direct deposit</em></div></li></ul></article><article class="site site-portal" data-site-order="3"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="portal-cashback-portals-earnlab-earnlab">EarnLab</a></h3><p class="note">Note: To unlock offers, click all the "Premium Offers" and say you already have the app. No need to install any of the apps.</p><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-earnlab-chime" data-scroll-title="Chime" data-scroll-amount="$407" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="earnlab-chime-offer-earnlab"><span class="amount">$407</span><span class="name">Chime</span></a></div><div class="requirement"><em>Requirement: Direct Deposit $200 within 30 days</em></div><div class="requirement"><a class="detail-anchor-link" target="_self" rel="noopener noreferrer" href="#chime-bonus-stack">Jump to Chime Bonus Stack Details</a></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="earnlab-chime-platform-revu-407-earnlab">RevU ($407)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="earnlab-chime-platform-edgecash-281-earnlab">EdgeCash ($281)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnlab.com/r/someguy" data-gc="earnlab-chime-platform-lootably-113-earnlab">Lootably ($113)</a></div></li></ul></article><article class="site site-portal" data-site-order="4"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/?aff=someguy" data-gc="portal-cashback-portals-gemsloot-gemsloot">GemsLoot</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-gemsloot-chime" data-scroll-title="Chime" data-scroll-amount="$350" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=RevU__60217&amp;aff=someguy" data-gc="gemsloot-chime-offer-gemsloot"><span class="amount">$350</span><span class="name">Chime</span></a></div><div class="requirement"><em>Requirement: Direct Deposit $200</em></div><div class="requirement"><a class="detail-anchor-link" target="_self" rel="noopener noreferrer" href="#chime-bonus-stack">Jump to Chime Bonus Stack Details</a></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=RevU__60217&amp;aff=someguy" data-gc="gemsloot-chime-platform-revu-350-gemsloot">RevU ($350)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=BitLabs__671773&amp;aff=someguy" data-gc="gemsloot-chime-platform-bitlabs-227-gemsloot">BitLabs ($227)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=WaxRewards__37-4386&amp;aff=someguy" data-gc="gemsloot-chime-platform-waxrewards-145-gemsloot">WaxRewards ($145)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=PixyLabs__44622&amp;aff=someguy" data-gc="gemsloot-chime-platform-pixylabs-135-gemsloot">PixyLabs ($135)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=Lootably__31-679290&amp;aff=someguy" data-gc="gemsloot-chime-platform-lootably-90-gemsloot">Lootably ($90)</a></div></li><li class="offer" data-scroll-anchor="offer-gemsloot-ark7" data-scroll-title="Ark7" data-scroll-amount="$85" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://gemsloot.com/earn?&amp;modal=offer_3&amp;name=Lootably__88-862&amp;aff=someguy" data-gc="gemsloot-ark7-offer-gemsloot"><span class="amount">$85</span><span class="name">Ark7</span></a></div><div class="requirement"><em>Requirement: Deposit and invest $150</em></div><div class="requirement"><em>Details: Hold time is 12 months.  Should be getting at least 4% APY though.</em></div></li></ul></article><article class="site site-portal" data-site-order="5"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="portal-cashback-portals-earnopolis-earnopolis">Earnopolis</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-earnopolis-chime" data-scroll-title="Chime" data-scroll-amount="$317" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="earnopolis-chime-offer-earnopolis"><span class="amount">$317</span><span class="name">Chime</span></a></div><div class="requirement"><em>Requirement: Direct Deposit $200</em></div><div class="requirement"><a class="detail-anchor-link" target="_self" rel="noopener noreferrer" href="#chime-bonus-stack">Jump to Chime Bonus Stack Details</a></div><div class="links"><span class="links-label">Links:</span><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="earnopolis-chime-platform-revu-317-earnopolis">RevU ($317)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="earnopolis-chime-platform-adscendmedia-263-earnopolis">AdscendMedia ($263)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="earnopolis-chime-platform-edgecash-244-earnopolis">EdgeCash ($244)</a><a class="chip" target="_blank" rel="noopener noreferrer" href="https://earnopolis.com/r/?r=magnetic-dionysus-0lvgl" data-gc="earnopolis-chime-platform-primeearn-111-earnopolis">PrimeEarn ($111)</a></div></li></ul></article><article class="site site-portal" data-site-order="6"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://app.shopback.com/5480u2cNk8b" data-gc="portal-cashback-portals-shopback-app-shopback">ShopBack</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-shopback-new-user" data-scroll-title="New User Offer" data-scroll-amount="$30" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://app.shopback.com/5480u2cNk8b" data-gc="shopback-new-user-offer-app-shopback"><span class="amount">$30</span><span class="name">New User Offer</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Earn $10 in confirmed cashback within 180 days.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up using the <a target="_blank" rel="noopener noreferrer" href="https://app.shopback.com/5480u2cNk8b" data-gc="shopback-new-user-instructions-app-shopback">referral link</a>.</li><li>Complete an offer to earn $10+ in cashback.  You can browse <a target="_blank" rel="noopener noreferrer" href="https://www.shopback.com/digital-services" data-gc="shopback-new-user-instructions-shopback">Digital Services Offers</a> and find an offer with 100% or more cashback to easily meet this requirement.</li><li>Confirm the cashback is tracking in your account.</li><li>Once cashback is confirmed, bonus will be credited.</li></ol></details></li></ul></article><article class="site site-portal" data-site-order="7"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://joinkudos.go.link/fI1Lo?adj_label=PINE_KUDOS78" data-gc="portal-cashback-portals-kudos-joinkudos-go-link">Kudos</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-kudos-new-user" data-scroll-title="New User Offer" data-scroll-amount="$20" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://joinkudos.go.link/fI1Lo?adj_label=PINE_KUDOS78" data-gc="kudos-new-user-offer-joinkudos-go-link"><span class="amount">$20</span><span class="name">New User Offer</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Install the Kudos extension, visit cashback store (eBay worked for me), make sure its tracking via extension, and then make a $30 purchase.</em></div><div class="requirement"><em>Details: You do not need to sign up for Kudos Premium or add any credit cards.</em></div></li></ul></article><article class="site site-portal" data-site-order="8"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername" data-gc="portal-cashback-portals-topcashback-topcashback">TopCashBack</a></h3><ul class="offers portal-offers"><li class="offer" data-scroll-anchor="offer-topcashback-quickbooks" data-scroll-title="QuickBooks" data-scroll-amount="$52" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername/quickbooks" data-gc="topcashback-quickbooks-offer-topcashback"><span class="amount">$52</span><span class="name">QuickBooks</span></a></div><div class="requirement"><em>Requirement: Make a subscription purchase ($19 for QuickBooks Online Simple Start).</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Click through the <a target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername/quickbooks" data-gc="topcashback-quickbooks-instructions-topcashback">TopCashBack offer</a>.</li><li>Subscribe to the Simple Start plan for <strong>$19/month</strong>. Do not choose the free trial.<ul class="instructions-sublist"><li>Do not choose a Payroll plan.</li><li>You can pay with a <a target="_blank" rel="noopener noreferrer" href="https://app.privacy.com/join/K9R85" data-gc="topcashback-quickbooks-instructions-app-privacy">Privacy.com</a> card with a total spend limit of $21, which should prevent any unexpected charges. The limit has to be high enough to include sales tax.</li></ul></li><li>Cancel the subscription's auto-renewal before the first month ends from the <a target="_blank" rel="noopener noreferrer" href="https://accounts.intuit.com/app/account-manager/productsBilling" data-gc="topcashback-quickbooks-instructions-accounts-intuit">Products &amp; Billing page</a>. You can cancel before the offer tracks.</li><li>The offer may track on TopCashBack for <strong>$6.60</strong> the same day (but this will probably fall off), then a couple of days later it tracks for the full <strong>$70.70</strong> , making it a profit of approximately <strong>$52</strong>.</li></ol></details></li><li class="offer" data-scroll-anchor="offer-topcashback-chime" data-scroll-title="Chime" data-scroll-amount="$100" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://www.topcashback.com/ref/somethingusername/chime-us/" data-gc="topcashback-chime-offer-topcashback"><span class="amount">$100</span><span class="name">Chime</span></a></div><div class="requirement"><em>Requirement: Direct Deposit $200</em></div><div class="requirement"><a class="detail-anchor-link" target="_self" rel="noopener noreferrer" href="#chime-bonus-stack">Jump to Chime Bonus Stack Details</a></div></li></ul></article><article class="site" data-site-order="9"><h3 class="site-title"><a target="_blank" rel="noopener noreferrer" href="https://www.inboxdollars.com?rb=207544411" data-gc="portal-cashback-portals-inboxdollars-inboxdollars">InboxDollars</a></h3></article></div></details></section><section class="section" id="section-investing-offers" aria-labelledby="section-title-4"><details class="section-disclosure" open=""><summary aria-expanded="true"><h2 id="section-title-4">Investing Offers</h2></summary><div class="site-grid"><article class="site" data-site-order="0"><ul class="offers"><li class="offer" data-scroll-anchor="offer-public-brokerage" data-scroll-title="Public Brokerage" data-scroll-amount="$100" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://public.com/user-referral?referrer=Joshua48361" data-gc="public-brokerage-offer-public"><span class="amount">$100</span><span class="name">Public Brokerage</span></a><span class="tag easy">EASY</span></div><div class="requirement"><em>Requirement: Deposit $1,000+</em></div><details class="offer-block" open="" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up with the referral <a target="_blank" rel="noopener noreferrer" href="https://public.com/user-referral?referrer=Joshua48361" data-gc="public-brokerage-instructions-public-user-referral">link</a>.</li><li>Initiate your first deposit of $1,000 or more.</li><li>Go to the <a target="_blank" rel="noopener noreferrer" href="https://public.com/settings/v2/rewards" data-gc="public-brokerage-instructions-public-settings">Rewards page</a> (may need to click the small x in top right) and manually enter the promo code <button class="copy-code" type="button" aria-label="Copy referral code Joshua48361" data-code="Joshua48361" data-copied-text="Thank You!" data-gc-copy="public-brokerage-instructions-copy-Joshua48361"><code class="copy-code-label">Joshua48361</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button> to receive the bonus right away.</li><li>Choose which stock/ETF you want the bonus in (I chose VOO).</li><li>Withdraw the original deposit anytime after it settles (but may be wise to wait a couple weeks to not set off any flags).</li><li>Wait 12 months before withdrawing the bonus.</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>You can sell the bonus stock/ETF and buy something else, such as SGOV, which is generally more stable than stocks. The bonus must still remain in the account for 12 months before withdrawal.</li></ul></details></li></ul></article><article class="site" data-site-order="1"><ul class="offers"><li class="offer" data-scroll-anchor="offer-roots" data-scroll-title="Roots" data-scroll-amount="$110" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://app.investwithroots.com/sign-up/start?referral_code=wmwo9iz_WqtiVn0ftGusPQ" data-gc="roots-offer-app-investwithroots"><span class="amount">$110</span><span class="name">Roots</span></a><span class="description"> - Investing in single-family rental homes and residential real estate.</span></div><div class="requirement"><em>Requirement: Make initial $100 investment.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Create your Roots account through my referral <a target="_blank" rel="noopener noreferrer" href="https://app.investwithroots.com/sign-up/start?referral_code=wmwo9iz_WqtiVn0ftGusPQ" data-gc="roots-instructions-app-investwithroots">link</a>.</li><li>Make your first $100 investment, then stack the promo codes below for additional bonus funding:<ul class="instructions-sublist"><li>My referral (applied automatically): $25 bonus</li><li><button class="copy-code" type="button" aria-label="Copy referral code EW25" data-code="EW25" data-copied-text="COPIED" data-gc-copy="roots-instructions-copy-EW25"><code class="copy-code-label">EW25</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>: $25 bonus</li><li><button class="copy-code" type="button" aria-label="Copy referral code SEED25" data-code="SEED25" data-copied-text="COPIED" data-gc-copy="roots-instructions-copy-SEED25"><code class="copy-code-label">SEED25</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>: $25 bonus</li><li><button class="copy-code" type="button" aria-label="Copy referral code QUIZ10" data-code="QUIZ10" data-copied-text="COPIED" data-gc-copy="roots-instructions-copy-QUIZ10"><code class="copy-code-label">QUIZ10</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>: $10 bonus</li><li><button class="copy-code" type="button" aria-label="Copy referral code GROWWITHROOTS25" data-code="GROWWITHROOTS25" data-copied-text="COPIED" data-gc-copy="roots-instructions-copy-GROWWITHROOTS25"><code class="copy-code-label">GROWWITHROOTS25</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>: $25 bonus</li></ul></li><li>In summary, a $100 deposit ends up as $210 invested in your account withdrawlable after 1 year.</li></ol></details><details class="offer-block" style="border-color: rgb(236, 215, 168); background: rgb(253, 247, 232);"><summary style="color: rgb(138, 90, 0);">Important Notes</summary><ul style="margin: 2px 0px 0px; padding-left: 20px;"><li>Your deposit and bonus stay locked for one year; after that you can withdraw everything penalty-free.</li><li>Withdrawing before the year is up triggers an 8% penalty on your deposit and forfeits the bonus.</li><li>My take: the one-year hold is a little annoying, but with only $100 on the line it's an easy wait.  You'll also earn at least a 4% APY.</li></ul></details></li></ul></article><article class="site" data-site-order="2"><ul class="offers"><li class="offer" data-scroll-anchor="offer-groundfloor" data-scroll-title="Groundfloor" data-scroll-amount="$50" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://groundfloor.onelink.me/Jaqm/referral?code=o4d5c5&amp;af_dp=groundfloor%3A%2F%2F&amp;deep_link_value=referral_code&amp;deep_link_sub1=o4d5c5" data-gc="groundfloor-offer-groundfloor-onelink-me"><span class="amount">$50</span><span class="name">Groundfloor</span></a><span class="description"> - Short-term real estate debt investing.</span></div><div class="requirement"><em>Requirement: Make your first investment of $100 or more.</em></div><details class="offer-block" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Deposit $100.</li><li>Invest $100 in a 1-month Note.</li><li>Disable rollover: Go to the Assets page &gt; click the 1-month Note under 'Open Notes' &gt; click 'Manage Rollover' &gt; click 'Turn Off Rollover'. This prevents the funds from being automatically reinvested when the Note matures.</li><li>Wait for the Note to mature. Notes mature at month-end regardless of when you invested, so your funds may only be locked for a few days if you invest near the end of the month.</li><li>Leave the returned funds in your account until the $50 bonus is awarded, 30 days after your initial investment. For example, an August 14 investment can mature with funds returned on September 1; leave those funds uninvested while waiting for the bonus on September 13 (30 days after August 14).</li><li>Invest the $50 bonus before withdrawing it. The investment minimum is $100, so combine the bonus with some or all of your original funds to invest $100 or $150 in another 1-month Note.</li><li>Disable rollover on the new Note using the same steps above.</li><li>Once that Note matures and the funds are returned to your account, withdraw everything.</li></ol></details></li></ul></article></div></details></section><section class="section" id="section-crypto-offers" aria-labelledby="section-title-5"><details class="section-disclosure" open=""><summary aria-expanded="true"><h2 id="section-title-5">Crypto Offers</h2></summary><div class="site-grid"><article class="site" data-site-order="0"><ul class="offers"><li class="offer" data-scroll-anchor="offer-binance-us" data-scroll-title="Binance.US" data-scroll-amount="$10" data-hide-timeline-amount="false" data-hide-timeline-hover-label="false"><div class="offer-topline"><a class="offer-link" target="_blank" rel="noopener noreferrer" href="https://www.binance.us/universal_JHHGDSKDJ/auth/registration?ref=615072407" data-gc="binance-us-offer-binance-us"><span class="amount">$10</span><span class="name">Binance.US</span></a></div><div class="requirement"><em>Requirement: Purchase or trade at least $100 of crypto.</em></div><details class="offer-block" open="" style="border-color: rgb(207, 224, 214); background: rgb(245, 250, 247);"><summary style="color: rgb(21, 79, 58);">Instructions</summary><ol class="instructions-list"><li>Sign up using my referral <a target="_blank" rel="noopener noreferrer" href="https://www.binance.us/universal_JHHGDSKDJ/auth/registration?ref=615072407" data-gc="binance-us-instructions-binance-us-universal-jhhgdskdj">link</a> and referral code <button class="copy-code" type="button" aria-label="Copy referral code 615072407" data-code="615072407" data-copied-text="Thank You!" data-gc-copy="binance-us-instructions-copy-615072407"><code class="copy-code-label">615072407</code><svg class="copy-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"></path></svg></button>.</li><li>Complete <a target="_blank" rel="noopener noreferrer" href="https://www.binance.us/accounts/kyc/idv/advance" data-gc="binance-us-instructions-binance-us-accounts">Advanced Verification</a> from your <a target="_blank" rel="noopener noreferrer" href="https://www.binance.us/settings/profile" data-gc="binance-us-instructions-binance-us-settings">profile page</a>.</li><li>Purchase or trade at least $100 of crypto within your first 30 days.</li></ol></details></li></ul></article></div></details></section></main>
+
+    <script>
+(function () {
+"use strict";
+
+// Each entry drives the offer icon, its tooltip, and its filter toggle; excludes() decides when the toggle disables an offer.
+const BANK_INFO_FIELDS = [
+    {
+        key: "chex",
+        on: "Pulls ChexSystems",
+        off: "No ChexSystems pull",
+        filter: "Hide offers that pull ChexSystems",
+        excludes: function (value) { return value === true; }
+    },
+    {
+        key: "ews",
+        on: "Pulls Early Warning Services (EWS)",
+        off: "No EWS pull",
+        filter: "Hide offers that pull EWS",
+        excludes: function (value) { return value === true; }
+    },
+    {
+        key: "hardPull",
+        on: "Hard credit pull",
+        off: "No hard credit pull",
+        filter: "Hide offers with a hard credit pull",
+        excludes: function (value) { return value === true; }
+    },
+    {
+        key: "ccFunding",
+        on: "Allows credit card funding",
+        off: "No credit card funding",
+        filter: "Only show offers that allow credit card funding",
+        excludes: function (value) { return value === false; }
+    }
+];
+
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) {
+        element.className = className;
+    }
+    if (text) {
+        element.textContent = text;
+    }
+    if (tag.toLowerCase() === "a") {
+        element.target = "_blank";
+        element.rel = "noopener noreferrer";
+    }
+    return element;
+}
+
+function bankInfoPassesFilters(info, filters) {
+    if (!info) {
+        return true;
+    }
+    const failsToggle = BANK_INFO_FIELDS.some(function (field) {
+        return filters[field.key] && field.excludes(info[field.key]);
+    });
+    if (failsToggle) {
+        return false;
+    }
+    if (filters.region && Array.isArray(info.region)) {
+        return filters.region !== "nationwide" && info.region.indexOf(filters.region) !== -1;
+    }
+    if (filters.region && info.region && Array.isArray(info.region.except)) {
+        return info.region.except.indexOf(filters.region) === -1;
+    }
+    return true;
+}
+
+let legacyScrollTargets = [];
+
+let refreshScrollTimelineOrder = function () { };
+
+const sectionAnimations = new WeakMap();
+
+function copyTextFallback(text) {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.left = "-9999px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    let copied = false;
+    try {
+        textarea.focus();
+        textarea.select();
+        copied = document.execCommand("copy");
+    } catch (error) {
+        copied = false;
+    } finally {
+        textarea.remove();
+    }
+    return copied;
+}
+
+function copyTextToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text).then(
+            function () {
+                return true;
+            },
+            function () {
+                return copyTextFallback(text);
+            }
+        );
+    }
+    return Promise.resolve(copyTextFallback(text));
+}
+
+function initializeStickyNavigation(nav, sentinel) {
+    const observer = new IntersectionObserver(function (entries) {
+        nav.classList.toggle("is-stuck", entries[0].boundingClientRect.top < 0);
+    });
+    observer.observe(sentinel);
+
+    const resizeObserver = new ResizeObserver(function () {
+        document.documentElement.style.setProperty("--section-nav-height", nav.offsetHeight + 12 + "px");
+    });
+    resizeObserver.observe(nav);
+    document.documentElement.style.setProperty("--section-nav-height", nav.offsetHeight + 12 + "px");
+}
+
+function initializeScrollTimeline(container, fullRowHover, minimumOfferFontPercent, updatePageEndSpace) {
+    const targets = Array.from(container.querySelectorAll(".section, [data-scroll-title]"));
+    if (targets.length === 0) {
+        return;
+    }
+    const scrollTargets = targets.map(function (target) {
+        const portal = target.closest(".site-portal");
+        return portal && portal.querySelector(".offer") === target ? portal : target;
+    });
+    legacyScrollTargets = scrollTargets.slice();
+    const nav = createElement("nav", "scroll-timeline");
+    let lastSectionJump = null;
+    function rememberSectionJump(link) {
+        const jump = { link: link, scrollY: null };
+        let previousScrollY = window.scrollY;
+        let stableFrames = 0;
+        lastSectionJump = jump;
+        // Wait for smooth scrolling to finish before treating the position as the jump destination.
+        function waitForScrollEnd() {
+            if (lastSectionJump !== jump) {
+                return;
+            }
+            const currentScrollY = window.scrollY;
+            stableFrames = Math.abs(currentScrollY - previousScrollY) < 1 ? stableFrames + 1 : 0;
+            previousScrollY = currentScrollY;
+            if (stableFrames >= 8) {
+                jump.scrollY = currentScrollY;
+            } else {
+                requestAnimationFrame(waitForScrollEnd);
+            }
+        }
+        requestAnimationFrame(waitForScrollEnd);
+    }
+    nav.classList.toggle("scroll-timeline-full-hover", fullRowHover);
+    nav.setAttribute("aria-label", "Offer scroll timeline");
+    const ticks = targets.map(function (target, index) {
+        const isSection = target.classList.contains("section");
+        const scrollTarget = scrollTargets[index];
+        if (!isSection) {
+            if (scrollTarget === target && target.id) {
+                const anchor = createElement("span");
+                anchor.id = target.dataset.scrollAnchor;
+                target.prepend(anchor);
+                anchor.style.scrollMarginTop = getComputedStyle(target).scrollMarginTop;
+            } else {
+                scrollTarget.id = target.dataset.scrollAnchor;
+            }
+        }
+        const title = isSection
+            ? target.querySelector("h2").textContent
+            : target.dataset.scrollTitle;
+        const amount = target.dataset.scrollAmount || "";
+        const label = [amount, title].filter(Boolean).join(" ");
+        const link = createElement("a", "scroll-timeline-tick" + (isSection ? " scroll-timeline-section" : ""));
+        link.href = "#" + (isSection ? scrollTarget.id : target.dataset.scrollAnchor);
+        link.target = "_self";
+        link.setAttribute("aria-label", label);
+        const text = createElement("span", "scroll-timeline-label");
+        text.setAttribute("aria-hidden", "true");
+        const showStaticAmount = amount && target.dataset.hideTimelineAmount !== "true";
+        if (showStaticAmount) {
+            text.appendChild(createElement("span", "scroll-timeline-amount", amount));
+        }
+        if (isSection || target.dataset.hideTimelineHoverLabel !== "true") {
+            const description = createElement("span", "scroll-timeline-description");
+            const descriptionText = createElement("span");
+            if (showStaticAmount) {
+                descriptionText.appendChild(createElement("span", "scroll-timeline-hover-amount", amount + " "));
+            }
+            descriptionText.appendChild(document.createTextNode(showStaticAmount ? title : label));
+            description.appendChild(descriptionText);
+            text.appendChild(description);
+        }
+        link.appendChild(text);
+        link.addEventListener("click", function (event) {
+            if (isSection && lastSectionJump && lastSectionJump.link === link &&
+                lastSectionJump.scrollY !== null && Math.abs(window.scrollY - lastSectionJump.scrollY) < 2) {
+                const disclosure = target.querySelector(".section-disclosure");
+                if (disclosure.querySelector("summary").getAttribute("aria-expanded") === "true") {
+                    event.preventDefault();
+                    setSectionExpanded(disclosure, false, true);
+                    return;
+                }
+            }
+            openSectionFromHash(link.hash);
+            if (isSection) {
+                if (window.location.hash === link.hash) {
+                    event.preventDefault();
+                    scrollTarget.scrollIntoView();
+                }
+                rememberSectionJump(link);
+            } else {
+                lastSectionJump = null;
+            }
+        });
+        nav.appendChild(link);
+        return link;
+    });
+    document.body.appendChild(nav);
+
+    let scheduled = false;
+    let activeIndex = -1;
+    function updateDensity() {
+        const style = getComputedStyle(nav);
+        const availableHeight = window.innerHeight - parseFloat(style.top) - parseFloat(style.bottom);
+        const labelHeight = parseFloat(getComputedStyle(nav.querySelector(".scroll-timeline-section .scroll-timeline-label")).lineHeight);
+        const sectionCount = nav.querySelectorAll(".scroll-timeline-section").length;
+        const offerCount = targets.length - sectionCount;
+        const sectionHeight = labelHeight + 8;
+        const minimumHeight = sectionCount * sectionHeight + offerCount * 4;
+        const availableOfferHeight = offerCount > 0
+            ? (availableHeight - sectionCount * sectionHeight) / offerCount
+            : 0;
+        const minimumScale = minimumOfferFontPercent / 100;
+        const maximumGap = 3;
+        const minimumGap = 0;
+        // The gap shrinks linearly from maximumGap at 100% text to minimumGap at the minimum text size.
+        const gapPerScale = minimumScale < 1 ? (maximumGap - minimumGap) / (1 - minimumScale) : 0;
+        const requiredScale = (availableOfferHeight - maximumGap + gapPerScale) / (labelHeight + gapPerScale);
+        const condensed = offerCount > 0 && requiredScale < 1;
+        const fontScale = condensed ? Math.max(minimumScale, Math.min(1, requiredScale)) : 1;
+        nav.style.setProperty("--timeline-section-height", sectionHeight + "px");
+        nav.style.setProperty("--timeline-offer-font-scale", fontScale);
+        nav.classList.toggle("scroll-timeline-condensed", condensed);
+        nav.classList.toggle("scroll-timeline-compact", condensed && requiredScale < minimumScale);
+        nav.classList.toggle("scroll-timeline-too-short", availableHeight < minimumHeight);
+        ticks.forEach(function (tick) {
+            const amount = tick.querySelector(".scroll-timeline-amount");
+            const width = tick.classList.contains("scroll-timeline-section")
+                ? tick.querySelector(".scroll-timeline-label").scrollWidth
+                : (amount ? amount.offsetWidth : 0) + 14;
+            tick.style.setProperty("--timeline-trigger-width", width + "px");
+        });
+        updatePageEndSpace();
+    }
+
+    function updatePosition() {
+        scheduled = false;
+        if (nav.getClientRects().length === 0) {
+            return;
+        }
+        // Match the anchor's scroll offset, not the middle of the viewport.
+        const readingLine = parseFloat(getComputedStyle(targets[0]).scrollMarginTop) + 2;
+        let currentIndex = 0;
+        scrollTargets.forEach(function (target, index) {
+            if (target.getClientRects().length > 0 && target.getBoundingClientRect().top <= readingLine) {
+                currentIndex = index;
+            }
+        });
+        if (currentIndex !== activeIndex) {
+            if (activeIndex >= 0) {
+                ticks[activeIndex].removeAttribute("aria-current");
+            }
+            activeIndex = currentIndex;
+            ticks[activeIndex].setAttribute("aria-current", "location");
+        }
+    }
+    function scheduleUpdate() {
+        if (!scheduled) {
+            scheduled = true;
+            requestAnimationFrame(updatePosition);
+        }
+    }
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    function updateLayout() {
+        updateDensity();
+        scheduleUpdate();
+    }
+    window.addEventListener("resize", updateLayout);
+    const resizeObserver = new ResizeObserver(updateLayout);
+    resizeObserver.observe(container);
+    // Filters move cards in the DOM, so keep ticks and their targets in document order.
+    refreshScrollTimelineOrder = function () {
+        const order = targets.map(function (target, index) {
+            return index;
+        }).sort(function (a, b) {
+            return targets[a].compareDocumentPosition(targets[b]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+        });
+        [targets, scrollTargets, ticks].forEach(function (list) {
+            const sorted = order.map(function (index) {
+                return list[index];
+            });
+            list.splice.apply(list, [0, list.length].concat(sorted));
+        });
+        ticks.forEach(function (tick, index) {
+            tick.classList.toggle("is-filtered-out", Boolean(targets[index].closest(".site-filtered-out")));
+            tick.removeAttribute("aria-current");
+            nav.appendChild(tick);
+        });
+        activeIndex = -1;
+        updateLayout();
+    };
+    updateDensity();
+    updatePosition();
+}
+
+function setSectionExpanded(disclosure, expanded, animate) {
+    const summary = disclosure.querySelector("summary");
+    const startHeight = disclosure.getBoundingClientRect().height;
+    const previousAnimation = sectionAnimations.get(disclosure);
+    if (previousAnimation) {
+        previousAnimation.cancel();
+        sectionAnimations.delete(disclosure);
+    }
+    summary.setAttribute("aria-expanded", String(expanded));
+    disclosure.style.removeProperty("overflow");
+    disclosure.open = expanded;
+
+    if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    const endHeight = disclosure.getBoundingClientRect().height;
+    if (startHeight === endHeight) {
+        return;
+    }
+    // Keep the content rendered until the closing animation finishes.
+    disclosure.open = true;
+    disclosure.style.overflow = "hidden";
+    const animation = disclosure.animate(
+        [{ height: startHeight + "px" }, { height: endHeight + "px" }],
+        { duration: 240, easing: "ease-in-out" }
+    );
+    sectionAnimations.set(disclosure, animation);
+    animation.onfinish = function () {
+        disclosure.open = expanded;
+        disclosure.style.removeProperty("overflow");
+        sectionAnimations.delete(disclosure);
+    };
+}
+
+function openSectionFromHash(hash) {
+    const legacyPosition = /^#offer-position-(\d+)$/.exec(hash);
+    const target = legacyPosition
+        ? legacyScrollTargets[Number(legacyPosition[1])]
+        : document.getElementById(hash.slice(1));
+    const section = target && target.closest(".section");
+    const disclosure = section && section.querySelector(".section-disclosure");
+    if (disclosure) {
+        setSectionExpanded(disclosure, true, false);
+    }
+    return target;
+}
+
+// Reads the filter state straight from the bar so no other state needs to be kept.
+function applyBankFilters(bar) {
+    const grid = bar.nextElementSibling;
+    const filters = { region: bar.querySelector(".bank-filter-region").value };
+    bar.querySelectorAll(".bank-filter-toggle").forEach(function (button) {
+        filters[button.dataset.filterKey] = button.getAttribute("aria-pressed") === "true";
+    });
+    const cards = Array.from(grid.children);
+    cards.forEach(function (card) {
+        const infos = card.dataset.bankInfo ? JSON.parse(card.dataset.bankInfo) : [];
+        const enabled = infos.length === 0 || infos.some(function (info) {
+            return bankInfoPassesFilters(info, filters);
+        });
+        const wasEnabled = !card.classList.contains("site-filtered-out");
+        card.classList.toggle("site-filtered-out", !enabled);
+        if (!enabled && wasEnabled) {
+            card.querySelectorAll("details").forEach(function (details) {
+                details.open = false;
+            });
+        }
+    });
+    cards.sort(function (a, b) {
+        const aOut = a.classList.contains("site-filtered-out") ? 1 : 0;
+        const bOut = b.classList.contains("site-filtered-out") ? 1 : 0;
+        return aOut - bOut || Number(a.dataset.siteOrder) - Number(b.dataset.siteOrder);
+    }).forEach(function (card) {
+        grid.appendChild(card);
+    });
+    refreshScrollTimelineOrder();
+}
+
+function initializePageEndSpace(container) {
+    const spacer = createElement("div", "page-end-space", "[THIS SPACE INTENTIONALLY LEFT BLANK]");
+    spacer.setAttribute("aria-hidden", "true");
+    container.appendChild(spacer);
+    const targets = Array.from(container.querySelectorAll(".section, .offer")).reverse();
+    function updateSpace() {
+        const timeline = document.querySelector(".scroll-timeline");
+        spacer.hidden = !timeline || timeline.getClientRects().length === 0;
+        if (spacer.hidden) {
+            return;
+        }
+        const lastTarget = targets.find(function (target) {
+            return target.getClientRects().length > 0;
+        });
+        if (!lastTarget) {
+            return;
+        }
+        const offset = parseFloat(getComputedStyle(lastTarget).scrollMarginTop);
+        const remainingContent = spacer.getBoundingClientRect().top - lastTarget.getBoundingClientRect().top;
+        const bottomPadding = parseFloat(getComputedStyle(container).paddingBottom);
+        const height = Math.max(0, Math.ceil(window.innerHeight - offset - remainingContent - bottomPadding));
+        const value = height + "px";
+        if (spacer.style.height !== value) {
+            spacer.style.height = value;
+        }
+    }
+    const resizeObserver = new ResizeObserver(updateSpace);
+    resizeObserver.observe(container);
+    window.addEventListener("resize", updateSpace);
+    updateSpace();
+    return updateSpace;
+}
+
+function trackAnalyticsEvent(analyticsId) {
+    if (!window.goatcounter || typeof window.goatcounter.count !== "function") {
+        return;
+    }
+    window.goatcounter.count({
+        path: "ref/" + analyticsId,
+        title: analyticsId,
+        event: true
+    });
+}
+
+function trackLinkClick(event) {
+    const link = event.target.closest("a[data-gc]");
+    if (link) {
+        trackAnalyticsEvent(link.dataset.gc);
+    }
+}
+
+const copyFeedbackTimers = new WeakMap();
+
+function showCopyFeedback(button, copied) {
+    const label = button.querySelector(".copy-code-label");
+    const code = button.dataset.code;
+    const timers = copyFeedbackTimers.get(button) || {};
+    window.clearTimeout(timers.reset);
+    window.clearTimeout(timers.fade);
+    label.classList.remove("is-fading");
+    label.textContent = copied ? button.dataset.copiedText : "Copy failed";
+    button.classList.toggle("is-copied", copied);
+    button.setAttribute("aria-label", copied ? "Copied to clipboard" : "Copy failed; select the code to copy it manually");
+    timers.reset = window.setTimeout(function () {
+        label.classList.add("is-fading");
+        timers.fade = window.setTimeout(function () {
+            label.textContent = code;
+            label.style.minWidth = "";
+            label.classList.remove("is-fading");
+            button.classList.remove("is-copied");
+            button.setAttribute("aria-label", "Copy referral code " + code);
+        }, 180);
+    }, 1100);
+    copyFeedbackTimers.set(button, timers);
+}
+
+function copyCode(button) {
+    const label = button.querySelector(".copy-code-label");
+    if (!label.style.minWidth) {
+        label.style.minWidth = label.getBoundingClientRect().width + "px";
+    }
+    copyTextToClipboard(button.dataset.code).then(function (copied) {
+        showCopyFeedback(button, copied);
+    }, function () {
+        showCopyFeedback(button, false);
+    });
+    trackAnalyticsEvent(button.dataset.gcCopy);
+}
+
+function revealEmail(button) {
+    const email = atob(button.dataset.email);
+    const link = createElement("a", null, email);
+    link.href = "mailto:" + email;
+    const icon = button.classList.contains("section-contact-reveal") ? button.querySelector("svg") : null;
+    if (icon) {
+        button.replaceWith(icon, link);
+    } else {
+        button.replaceWith(link);
+    }
+    link.focus();
+    trackAnalyticsEvent(button.dataset.gcReveal);
+}
+
+function pulsePlatformLinks(trigger) {
+    const chips = trigger.closest(".offer").querySelectorAll(".links .chip");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        chips[0].focus({ preventScroll: true });
+        return;
+    }
+    chips.forEach(function (chip) {
+        chip.getAnimations().forEach(function (animation) {
+            animation.cancel();
+        });
+        chip.animate(
+            [{ transform: "scale(1)" }, { transform: "scale(1.15)" }, { transform: "scale(1)" }],
+            { duration: 400, easing: "ease-in-out" }
+        );
+    });
+}
+
+function openDetailAnchor(link) {
+    const target = document.getElementById(link.hash.slice(1));
+    const instructions = target && target.querySelector("details");
+    if (instructions) {
+        instructions.open = true;
+    }
+}
+
+// Touch screens have no hover, so tapping an offer icon toggles its tooltip; tapping elsewhere closes it.
+function toggleBankIconTip(icon) {
+    document.querySelectorAll(".bank-icon.is-tip-open").forEach(function (openIcon) {
+        if (openIcon !== icon) {
+            openIcon.classList.remove("is-tip-open");
+        }
+    });
+    if (icon) {
+        icon.classList.toggle("is-tip-open");
+    }
+}
+
+// All markup is pre-rendered, so behavior is attached once through delegated listeners.
+document.addEventListener("click", function (event) {
+    const target = event.target;
+    trackLinkClick(event);
+    toggleBankIconTip(target.closest(".bank-icon"));
+
+    const copyButton = target.closest(".copy-code");
+    if (copyButton) {
+        copyCode(copyButton);
+        return;
+    }
+    const emailButton = target.closest("button[data-email]");
+    if (emailButton) {
+        revealEmail(emailButton);
+        return;
+    }
+    const platformTrigger = target.closest(".offer-links-trigger");
+    if (platformTrigger) {
+        pulsePlatformLinks(platformTrigger);
+        return;
+    }
+    const detailLink = target.closest(".detail-anchor-link");
+    if (detailLink) {
+        openDetailAnchor(detailLink);
+        return;
+    }
+    const sectionSummary = target.closest(".section-disclosure > summary");
+    if (sectionSummary) {
+        event.preventDefault();
+        setSectionExpanded(sectionSummary.parentElement, sectionSummary.getAttribute("aria-expanded") !== "true", true);
+        return;
+    }
+    const navLink = target.closest(".section-nav-link");
+    if (navLink) {
+        openSectionFromHash(navLink.hash);
+        return;
+    }
+    const filterToggle = target.closest(".bank-filter-toggle");
+    if (filterToggle) {
+        filterToggle.setAttribute("aria-pressed", String(filterToggle.getAttribute("aria-pressed") !== "true"));
+        applyBankFilters(filterToggle.closest(".bank-filter"));
+    }
+});
+
+document.addEventListener("change", function (event) {
+    const region = event.target.closest(".bank-filter-region");
+    if (region) {
+        region.classList.toggle("is-active", region.value !== "");
+        applyBankFilters(region.closest(".bank-filter"));
+    }
+});
+
+document.addEventListener("auxclick", function (event) {
+    if (event.button === 1) {
+        trackLinkClick(event);
+    }
+});
+
+window.addEventListener("hashchange", function () {
+    const hashTarget = openSectionFromHash(window.location.hash);
+    if (hashTarget && /^#offer-position-\d+$/.test(window.location.hash)) {
+        hashTarget.scrollIntoView();
+    }
+});
+
+(function initializePage() {
+    const container = document.querySelector("main.page");
+    const nav = container.querySelector(".section-nav");
+    if (nav) {
+        initializeStickyNavigation(nav, container.querySelector(".section-nav-sentinel"));
+    }
+    const updatePageEndSpace = initializePageEndSpace(container);
+    initializeScrollTimeline(container, container.dataset.timelineFullRowHover !== "false", Number(container.dataset.timelineMinFont), updatePageEndSpace);
+    const hashTarget = openSectionFromHash(window.location.hash);
+    if (window.location.hash && hashTarget) {
+        requestAnimationFrame(function () {
+            hashTarget.scrollIntoView();
+        });
+    }
+})();
+})();
+</script>
+
+
+
+</body></html>
