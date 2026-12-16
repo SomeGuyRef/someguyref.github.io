@@ -26,6 +26,13 @@
             box-sizing: border-box;
         }
 
+        /* Nothing may widen the page sideways (hidden tooltips, shifted starred cards near the edge, etc.).
+           "clip" rather than "hidden" so sticky positioning still works. */
+        html,
+        body {
+            overflow-x: clip;
+        }
+
         body {
             margin: 0;
             min-height: 100vh;
@@ -1403,6 +1410,13 @@
         /* Delay the toggle tooltips so they don't pop up on every pass once you know what the icons do. */
         .offer-mark.has-tip:hover::after {
             transition: opacity 120ms ease 700ms, visibility 0s linear 700ms;
+        }
+
+        /* Touch screens: a tap leaves the toggle "hovered", so don't show its tooltip there. */
+        @media (hover: none) {
+            .offer-mark.has-tip::after {
+                display: none;
+            }
         }
 
         .offer-mark[data-mark="done"][aria-pressed="true"] {
