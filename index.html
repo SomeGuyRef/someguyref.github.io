@@ -3624,7 +3624,7 @@ function calculateEffectiveBonus(tool) {
     const list = createElement("dl", "bonus-calc-result-list");
     appendBonusCalcResult(list, "Total Bonuses", formatBonusCalcMoney(bonus), "is-detail");
     if (costs > 0) {
-        appendBonusCalcResult(list, "Costs", formatBonusCalcMoney(costs), "is-detail");
+        appendBonusCalcResult(list, "Costs", formatBonusCalcMoney(-costs), "is-detail");
     }
     if (hasTax || hasComparison) {
         // With tax, the before-tax figure is supporting detail for the after-tax Net Bonus.
